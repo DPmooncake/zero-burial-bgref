@@ -1,0 +1,23 @@
+{
+  "cath_train": {
+    "n_structures": 26205,
+    "total_residues": 4138599,
+    "wls_fit_range_n_soft": "[0.0, 6.0]",
+    "wls_bin_width": 0.25,
+    "wls_min_bin_count": 500,
+    "burial_slopes_vs_rose_r": 0.6530934518962612,
+    "burial_slopes_vs_kd_r": 0.5252426876315309
+  },
+  "cath_test": {
+    "n_structures": 3276,
+    "total_residues": 510481,
+    "burial_slopes_vs_rose_r": 0.6128218631279294,
+    "burial_slopes_vs_kd_r": 0.4960807140176572
+  },
+  "s669_crystal": {
+    "n_chains": 94,
+    "total_residues": 13854
+  },
+  "ln_zero_minus_ln_global_vs_rose_r": -0.8326272893250549,
+  "ln_zero_minus_ln_global_vs_kd_r": -0.726361640334116
+}

@@ -1,0 +1,97 @@
+model_key,model,paradigm,burial_bin,regime,n_datasets,n_clusters,spearman
+esm2_650m,ESM-2 (650M),Sequence pLM,core_deg_ge_5,raw,238,154,0.5167489330676268
+esm2_650m,ESM-2 (650M),Sequence pLM,core_deg_ge_5,global_freq,238,154,0.5417472495900146
+esm2_650m,ESM-2 (650M),Sequence pLM,core_deg_ge_5,mobidb,238,154,0.5779762247157952
+esm2_650m,ESM-2 (650M),Sequence pLM,core_deg_ge_5,zero_burial,238,154,0.650297834945608
+esm2_650m,ESM-2 (650M),Sequence pLM,mid_deg_2_4,raw,238,154,0.35312337578927416
+esm2_650m,ESM-2 (650M),Sequence pLM,mid_deg_2_4,global_freq,238,154,0.39373838521647436
+esm2_650m,ESM-2 (650M),Sequence pLM,mid_deg_2_4,mobidb,238,154,0.42128815602645103
+esm2_650m,ESM-2 (650M),Sequence pLM,mid_deg_2_4,zero_burial,238,154,0.48490752862966247
+esm2_650m,ESM-2 (650M),Sequence pLM,surface_deg_0_1,raw,220,144,0.29337600142386133
+esm2_650m,ESM-2 (650M),Sequence pLM,surface_deg_0_1,global_freq,220,144,0.3433497107246417
+esm2_650m,ESM-2 (650M),Sequence pLM,surface_deg_0_1,mobidb,220,144,0.3441563674661425
+esm2_650m,ESM-2 (650M),Sequence pLM,surface_deg_0_1,zero_burial,220,144,0.3513978559441074
+gemme,GEMME,Evolutionary tree / MSA,core_deg_ge_5,raw,238,154,0.5076760855073725
+gemme,GEMME,Evolutionary tree / MSA,core_deg_ge_5,global_freq,238,154,0.5041094129733129
+gemme,GEMME,Evolutionary tree / MSA,core_deg_ge_5,mobidb,238,154,0.5332172161931025
+gemme,GEMME,Evolutionary tree / MSA,core_deg_ge_5,zero_burial,238,154,0.6252166938352295
+gemme,GEMME,Evolutionary tree / MSA,mid_deg_2_4,raw,238,154,0.32517718422662767
+gemme,GEMME,Evolutionary tree / MSA,mid_deg_2_4,global_freq,238,154,0.33954487627449303
+gemme,GEMME,Evolutionary tree / MSA,mid_deg_2_4,mobidb,238,154,0.34477172125238814
+gemme,GEMME,Evolutionary tree / MSA,mid_deg_2_4,zero_burial,238,154,0.39286142348618275
+gemme,GEMME,Evolutionary tree / MSA,surface_deg_0_1,raw,220,144,0.2928513083006543
+gemme,GEMME,Evolutionary tree / MSA,surface_deg_0_1,global_freq,220,144,0.31226480867888473
+gemme,GEMME,Evolutionary tree / MSA,surface_deg_0_1,mobidb,220,144,0.29579030839477305
+gemme,GEMME,Evolutionary tree / MSA,surface_deg_0_1,zero_burial,220,144,0.24187103901055998
+structuredca,StructureDCA,Structure-informed Potts / DCA,core_deg_ge_5,raw,238,154,0.5380925438604172
+structuredca,StructureDCA,Structure-informed Potts / DCA,core_deg_ge_5,global_freq,238,154,0.5486603215123143
+structuredca,StructureDCA,Structure-informed Potts / DCA,core_deg_ge_5,mobidb,238,154,0.5780935607453959
+structuredca,StructureDCA,Structure-informed Potts / DCA,core_deg_ge_5,zero_burial,238,154,0.6657843830462685
+structuredca,StructureDCA,Structure-informed Potts / DCA,mid_deg_2_4,raw,238,154,0.36497771482101604
+structuredca,StructureDCA,Structure-informed Potts / DCA,mid_deg_2_4,global_freq,238,154,0.39305179893595615
+structuredca,StructureDCA,Structure-informed Potts / DCA,mid_deg_2_4,mobidb,238,154,0.4052109749276634
+structuredca,StructureDCA,Structure-informed Potts / DCA,mid_deg_2_4,zero_burial,238,154,0.4598329279388993
+structuredca,StructureDCA,Structure-informed Potts / DCA,surface_deg_0_1,raw,220,144,0.25525280755334384
+structuredca,StructureDCA,Structure-informed Potts / DCA,surface_deg_0_1,global_freq,220,144,0.2946929475946317
+structuredca,StructureDCA,Structure-informed Potts / DCA,surface_deg_0_1,mobidb,220,144,0.28571818254851145
+structuredca,StructureDCA,Structure-informed Potts / DCA,surface_deg_0_1,zero_burial,220,144,0.27549711266347393
+esm_if1,ESM-IF1,Autoregressive inverse folding,core_deg_ge_5,raw,238,154,0.6239092341128375
+esm_if1,ESM-IF1,Autoregressive inverse folding,core_deg_ge_5,global_freq,238,154,0.6388064674332763
+esm_if1,ESM-IF1,Autoregressive inverse folding,core_deg_ge_5,mobidb,238,154,0.6593199728383908
+esm_if1,ESM-IF1,Autoregressive inverse folding,core_deg_ge_5,zero_burial,238,154,0.7050024382268205
+esm_if1,ESM-IF1,Autoregressive inverse folding,mid_deg_2_4,raw,238,154,0.5283450504063497
+esm_if1,ESM-IF1,Autoregressive inverse folding,mid_deg_2_4,global_freq,238,154,0.5536879350669694
+esm_if1,ESM-IF1,Autoregressive inverse folding,mid_deg_2_4,mobidb,238,154,0.5644815112029816
+esm_if1,ESM-IF1,Autoregressive inverse folding,mid_deg_2_4,zero_burial,238,154,0.6105567671357919
+esm_if1,ESM-IF1,Autoregressive inverse folding,surface_deg_0_1,raw,220,144,0.39480034374737827
+esm_if1,ESM-IF1,Autoregressive inverse folding,surface_deg_0_1,global_freq,220,144,0.4222737223682081
+esm_if1,ESM-IF1,Autoregressive inverse folding,surface_deg_0_1,mobidb,220,144,0.43019849982002445
+esm_if1,ESM-IF1,Autoregressive inverse folding,surface_deg_0_1,zero_burial,220,144,0.4438195641749061
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,core_deg_ge_5,raw,238,154,0.6138002924216026
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,core_deg_ge_5,global_freq,238,154,0.6351584260345633
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,core_deg_ge_5,mobidb,238,154,0.6583365602845518
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,core_deg_ge_5,zero_burial,238,154,0.7432577498236691
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,mid_deg_2_4,raw,238,154,0.5459392144243749
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,mid_deg_2_4,global_freq,238,154,0.594139843837773
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,mid_deg_2_4,mobidb,238,154,0.6014223814820431
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,mid_deg_2_4,zero_burial,238,154,0.6643080903937905
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,surface_deg_0_1,raw,220,144,0.43519946433117673
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,surface_deg_0_1,global_freq,220,144,0.48987141598957745
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,surface_deg_0_1,mobidb,220,144,0.4809879581964657
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,surface_deg_0_1,zero_burial,220,144,0.504900488889511
+pythia,Pythia,Local 3D geometric GNN,core_deg_ge_5,raw,238,154,0.6284231779025656
+pythia,Pythia,Local 3D geometric GNN,core_deg_ge_5,global_freq,238,154,0.6528310487085277
+pythia,Pythia,Local 3D geometric GNN,core_deg_ge_5,mobidb,238,154,0.6741942638577141
+pythia,Pythia,Local 3D geometric GNN,core_deg_ge_5,zero_burial,238,154,0.7308484579610915
+pythia,Pythia,Local 3D geometric GNN,mid_deg_2_4,raw,238,154,0.5204397014544082
+pythia,Pythia,Local 3D geometric GNN,mid_deg_2_4,global_freq,238,154,0.5639000064955222
+pythia,Pythia,Local 3D geometric GNN,mid_deg_2_4,mobidb,238,154,0.5823967291071261
+pythia,Pythia,Local 3D geometric GNN,mid_deg_2_4,zero_burial,238,154,0.6495911804561784
+pythia,Pythia,Local 3D geometric GNN,surface_deg_0_1,raw,220,144,0.4022749805078373
+pythia,Pythia,Local 3D geometric GNN,surface_deg_0_1,global_freq,220,144,0.4524855676475716
+pythia,Pythia,Local 3D geometric GNN,surface_deg_0_1,mobidb,220,144,0.47427222945707825
+pythia,Pythia,Local 3D geometric GNN,surface_deg_0_1,zero_burial,220,144,0.5083738466488319
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,core_deg_ge_5,raw,238,154,0.6596375194581875
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,core_deg_ge_5,global_freq,238,154,0.6721953270842592
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,core_deg_ge_5,mobidb,238,154,0.6810751995576699
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,core_deg_ge_5,zero_burial,238,154,0.7219646778796377
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,mid_deg_2_4,raw,238,154,0.512396564271432
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,mid_deg_2_4,global_freq,238,154,0.5488429095607067
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,mid_deg_2_4,mobidb,238,154,0.5393498572777418
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,mid_deg_2_4,zero_burial,238,154,0.5817774303908696
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,surface_deg_0_1,raw,220,144,0.3925626300081495
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,surface_deg_0_1,global_freq,220,144,0.43944948843689385
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,surface_deg_0_1,mobidb,220,144,0.42031182581145554
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,surface_deg_0_1,zero_burial,220,144,0.410206606034496
+s3f,S3F,Sequence-structure-surface fusion,core_deg_ge_5,raw,238,154,0.5984046919790559
+s3f,S3F,Sequence-structure-surface fusion,core_deg_ge_5,global_freq,238,154,0.611477096433704
+s3f,S3F,Sequence-structure-surface fusion,core_deg_ge_5,mobidb,238,154,0.6292935821695985
+s3f,S3F,Sequence-structure-surface fusion,core_deg_ge_5,zero_burial,238,154,0.683651810310337
+s3f,S3F,Sequence-structure-surface fusion,mid_deg_2_4,raw,238,154,0.4611387569843375
+s3f,S3F,Sequence-structure-surface fusion,mid_deg_2_4,global_freq,238,154,0.49189403123643705
+s3f,S3F,Sequence-structure-surface fusion,mid_deg_2_4,mobidb,238,154,0.5046140156704764
+s3f,S3F,Sequence-structure-surface fusion,mid_deg_2_4,zero_burial,238,154,0.5546669059857506
+s3f,S3F,Sequence-structure-surface fusion,surface_deg_0_1,raw,220,144,0.3563057148215847
+s3f,S3F,Sequence-structure-surface fusion,surface_deg_0_1,global_freq,220,144,0.39503139315652797
+s3f,S3F,Sequence-structure-surface fusion,surface_deg_0_1,mobidb,220,144,0.40582833863049367
+s3f,S3F,Sequence-structure-surface fusion,surface_deg_0_1,zero_burial,220,144,0.41669819480070763

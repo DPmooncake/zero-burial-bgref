@@ -1,0 +1,193 @@
+model_key,model,paradigm,subset,kernel,spearman
+esm2_650m,ESM-2 (650M),Sequence pLM,all,raw,0.497435605451978
+esm2_650m,ESM-2 (650M),Sequence pLM,all,global_freq,0.5289495570914087
+esm2_650m,ESM-2 (650M),Sequence pLM,all,soft_exp_tau05,0.5876562188711282
+esm2_650m,ESM-2 (650M),Sequence pLM,all,soft_exp_tau10,0.5945251719517406
+esm2_650m,ESM-2 (650M),Sequence pLM,all,soft_exp_tau20,0.5834069520741363
+esm2_650m,ESM-2 (650M),Sequence pLM,all,gaussian_tau10,0.5862148099115254
+esm2_650m,ESM-2 (650M),Sequence pLM,all,zero_burial_cath_train,0.6145634960354187
+esm2_650m,ESM-2 (650M),Sequence pLM,all,zero_burial_cath_test,0.6129062297770284
+esm2_650m,ESM-2 (650M),Sequence pLM,single,raw,0.474739154195356
+esm2_650m,ESM-2 (650M),Sequence pLM,single,global_freq,0.5022073620479988
+esm2_650m,ESM-2 (650M),Sequence pLM,single,soft_exp_tau05,0.5736977286381456
+esm2_650m,ESM-2 (650M),Sequence pLM,single,soft_exp_tau10,0.583617341831546
+esm2_650m,ESM-2 (650M),Sequence pLM,single,soft_exp_tau20,0.5711623791028676
+esm2_650m,ESM-2 (650M),Sequence pLM,single,gaussian_tau10,0.5724666496800831
+esm2_650m,ESM-2 (650M),Sequence pLM,single,zero_burial_cath_train,0.6056022437485656
+esm2_650m,ESM-2 (650M),Sequence pLM,single,zero_burial_cath_test,0.6033030898669367
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,raw,0.328377530643923
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,global_freq,0.3893362138626305
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,soft_exp_tau05,0.462188710048638
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,soft_exp_tau10,0.4683802884972661
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,soft_exp_tau20,0.4525173865518006
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,gaussian_tau10,0.4591030218471324
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,zero_burial_cath_train,0.500537948599133
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,zero_burial_cath_test,0.4978717762069624
+gemme,GEMME,Evolutionary tree / MSA,all,raw,0.5116021842051265
+gemme,GEMME,Evolutionary tree / MSA,all,global_freq,0.5183844917420283
+gemme,GEMME,Evolutionary tree / MSA,all,soft_exp_tau05,0.5798311522934454
+gemme,GEMME,Evolutionary tree / MSA,all,soft_exp_tau10,0.5835026622258112
+gemme,GEMME,Evolutionary tree / MSA,all,soft_exp_tau20,0.572537720303283
+gemme,GEMME,Evolutionary tree / MSA,all,gaussian_tau10,0.5773719237456333
+gemme,GEMME,Evolutionary tree / MSA,all,zero_burial_cath_train,0.5939484038575452
+gemme,GEMME,Evolutionary tree / MSA,all,zero_burial_cath_test,0.5935139609724731
+gemme,GEMME,Evolutionary tree / MSA,single,raw,0.4628484862389672
+gemme,GEMME,Evolutionary tree / MSA,single,global_freq,0.4609469077616626
+gemme,GEMME,Evolutionary tree / MSA,single,soft_exp_tau05,0.5322297445236959
+gemme,GEMME,Evolutionary tree / MSA,single,soft_exp_tau10,0.537669201872042
+gemme,GEMME,Evolutionary tree / MSA,single,soft_exp_tau20,0.5258572199174882
+gemme,GEMME,Evolutionary tree / MSA,single,gaussian_tau10,0.52968030502019
+gemme,GEMME,Evolutionary tree / MSA,single,zero_burial_cath_train,0.5480681018769259
+gemme,GEMME,Evolutionary tree / MSA,single,zero_burial_cath_test,0.5473403268481386
+gemme,GEMME,Evolutionary tree / MSA,multi,raw,0.3489838439676375
+gemme,GEMME,Evolutionary tree / MSA,multi,global_freq,0.404669094674803
+gemme,GEMME,Evolutionary tree / MSA,multi,soft_exp_tau05,0.4843539558463859
+gemme,GEMME,Evolutionary tree / MSA,multi,soft_exp_tau10,0.4912841215326144
+gemme,GEMME,Evolutionary tree / MSA,multi,soft_exp_tau20,0.4748355845157365
+gemme,GEMME,Evolutionary tree / MSA,multi,gaussian_tau10,0.4812509809951025
+gemme,GEMME,Evolutionary tree / MSA,multi,zero_burial_cath_train,0.5184738301042817
+gemme,GEMME,Evolutionary tree / MSA,multi,zero_burial_cath_test,0.5167776312091088
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,raw,0.5394314008008089
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,global_freq,0.5575861316718519
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,soft_exp_tau05,0.6146607637897963
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,soft_exp_tau10,0.6204862185885516
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,soft_exp_tau20,0.6102502209933819
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,gaussian_tau10,0.6126448681233739
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,zero_burial_cath_train,0.6364200590949709
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,zero_burial_cath_test,0.635357140003289
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,raw,0.4991452779238352
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,global_freq,0.5130480118448508
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,soft_exp_tau05,0.5776060202436201
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,soft_exp_tau10,0.5850346567944841
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,soft_exp_tau20,0.5742387996042553
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,gaussian_tau10,0.5756717427372183
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,zero_burial_cath_train,0.6011047778827802
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,zero_burial_cath_test,0.5999044423479597
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,raw,0.3744137272204054
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,global_freq,0.4449188166788462
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,soft_exp_tau05,0.5268364658139538
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,soft_exp_tau10,0.5339996508821196
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,soft_exp_tau20,0.51875496508841
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,gaussian_tau10,0.5238433998827967
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,zero_burial_cath_train,0.5596644784798047
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,zero_burial_cath_test,0.5575871516262053
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,raw,0.6202183218271764
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,global_freq,0.640223788327991
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,soft_exp_tau05,0.673988613627295
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,soft_exp_tau10,0.6774109464055781
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,soft_exp_tau20,0.6697910435958939
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,gaussian_tau10,0.6729038255749237
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,zero_burial_cath_train,0.6933902723415801
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,zero_burial_cath_test,0.6921157680446699
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,raw,0.6247691894761055
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,global_freq,0.6431762083606403
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,soft_exp_tau05,0.678839311761136
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,soft_exp_tau10,0.6831288992739173
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,soft_exp_tau20,0.6755250045477723
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,gaussian_tau10,0.6778651790261515
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,zero_burial_cath_train,0.6991597492535468
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,zero_burial_cath_test,0.6976598675480091
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,raw,0.4099492977584048
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,global_freq,0.4486967243243264
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,soft_exp_tau05,0.498561325533518
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,soft_exp_tau10,0.5034542401369733
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,soft_exp_tau20,0.4922262127531259
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,gaussian_tau10,0.496793899164546
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,zero_burial_cath_train,0.5286921099485311
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,zero_burial_cath_test,0.5267266233320544
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,raw,0.6122280893778478
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,global_freq,0.6474758586754884
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,soft_exp_tau05,0.7105048172833456
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,soft_exp_tau10,0.7164990544381491
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,soft_exp_tau20,0.7059307859261544
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,gaussian_tau10,0.7089561895931311
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,zero_burial_cath_train,0.728862317739702
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,zero_burial_cath_test,0.7279896654023412
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,raw,0.6271055343387173
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,global_freq,0.6588168599011077
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,soft_exp_tau05,0.7227639389883495
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,soft_exp_tau10,0.730355711389686
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,soft_exp_tau20,0.7210174522362756
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,gaussian_tau10,0.7219407254601414
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,zero_burial_cath_train,0.7396857239515371
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,zero_burial_cath_test,0.7384134424801827
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,raw,0.3950578869049269
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,global_freq,0.473576216609909
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,soft_exp_tau05,0.5695989724715449
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,soft_exp_tau10,0.5781302371356097
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,soft_exp_tau20,0.5610827429886007
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,gaussian_tau10,0.5665937962943628
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,zero_burial_cath_train,0.6034629767547439
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,zero_burial_cath_test,0.6012832958103496
+pythia,Pythia,Local 3D geometric GNN,all,raw,0.6100379807914385
+pythia,Pythia,Local 3D geometric GNN,all,global_freq,0.6416274453650568
+pythia,Pythia,Local 3D geometric GNN,all,soft_exp_tau05,0.6879569840151575
+pythia,Pythia,Local 3D geometric GNN,all,soft_exp_tau10,0.6942964452444418
+pythia,Pythia,Local 3D geometric GNN,all,soft_exp_tau20,0.6849098651917602
+pythia,Pythia,Local 3D geometric GNN,all,gaussian_tau10,0.6870288688522957
+pythia,Pythia,Local 3D geometric GNN,all,zero_burial_cath_train,0.713409714430947
+pythia,Pythia,Local 3D geometric GNN,all,zero_burial_cath_test,0.7113490276486816
+pythia,Pythia,Local 3D geometric GNN,single,raw,0.614466362809592
+pythia,Pythia,Local 3D geometric GNN,single,global_freq,0.6465876202432257
+pythia,Pythia,Local 3D geometric GNN,single,soft_exp_tau05,0.697774831563233
+pythia,Pythia,Local 3D geometric GNN,single,soft_exp_tau10,0.7057486749386924
+pythia,Pythia,Local 3D geometric GNN,single,soft_exp_tau20,0.6960996033939696
+pythia,Pythia,Local 3D geometric GNN,single,gaussian_tau10,0.6970774752973948
+pythia,Pythia,Local 3D geometric GNN,single,zero_burial_cath_train,0.7250087391372663
+pythia,Pythia,Local 3D geometric GNN,single,zero_burial_cath_test,0.7225272052191424
+pythia,Pythia,Local 3D geometric GNN,multi,raw,0.3941335325012112
+pythia,Pythia,Local 3D geometric GNN,multi,global_freq,0.447048525875385
+pythia,Pythia,Local 3D geometric GNN,multi,soft_exp_tau05,0.5116435859349221
+pythia,Pythia,Local 3D geometric GNN,multi,soft_exp_tau10,0.5188955774101237
+pythia,Pythia,Local 3D geometric GNN,multi,soft_exp_tau20,0.5047311144294684
+pythia,Pythia,Local 3D geometric GNN,multi,gaussian_tau10,0.5095928572207656
+pythia,Pythia,Local 3D geometric GNN,multi,zero_burial_cath_train,0.5500044836798794
+pythia,Pythia,Local 3D geometric GNN,multi,zero_burial_cath_test,0.5467977700822803
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,raw,0.6332470720125543
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,global_freq,0.6533228454324704
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,soft_exp_tau05,0.6858844845040691
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,soft_exp_tau10,0.6887029983258408
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,soft_exp_tau20,0.6829586835675318
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,gaussian_tau10,0.6847431962025742
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,zero_burial_cath_train,0.6952319850394443
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,zero_burial_cath_test,0.6942320566052635
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,raw,0.6264654625373285
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,global_freq,0.6468046227214775
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,soft_exp_tau05,0.6803804966478418
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,soft_exp_tau10,0.6833424001697084
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,soft_exp_tau20,0.6784120425673899
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,gaussian_tau10,0.6794905638115744
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,zero_burial_cath_train,0.6851335413864729
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,zero_burial_cath_test,0.6841905403740349
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,raw,0.4383201938412628
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,global_freq,0.4841926377604088
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,soft_exp_tau05,0.5355846536671429
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,soft_exp_tau10,0.5400622711521547
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,soft_exp_tau20,0.529477012570215
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,gaussian_tau10,0.5336285969470288
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,zero_burial_cath_train,0.5597214982601771
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,zero_burial_cath_test,0.5575344687026909
+s3f,S3F,Sequence-structure-surface fusion,all,raw,0.5805529747527681
+s3f,S3F,Sequence-structure-surface fusion,all,global_freq,0.6007875936404398
+s3f,S3F,Sequence-structure-surface fusion,all,soft_exp_tau05,0.6394071421000959
+s3f,S3F,Sequence-structure-surface fusion,all,soft_exp_tau10,0.6429482403723945
+s3f,S3F,Sequence-structure-surface fusion,all,soft_exp_tau20,0.6349297167914916
+s3f,S3F,Sequence-structure-surface fusion,all,gaussian_tau10,0.6380948915748514
+s3f,S3F,Sequence-structure-surface fusion,all,zero_burial_cath_train,0.6567320842268574
+s3f,S3F,Sequence-structure-surface fusion,all,zero_burial_cath_test,0.655687940036889
+s3f,S3F,Sequence-structure-surface fusion,single,raw,0.5761524360601818
+s3f,S3F,Sequence-structure-surface fusion,single,global_freq,0.5950369700222979
+s3f,S3F,Sequence-structure-surface fusion,single,soft_exp_tau05,0.6397580282250411
+s3f,S3F,Sequence-structure-surface fusion,single,soft_exp_tau10,0.6454412219454471
+s3f,S3F,Sequence-structure-surface fusion,single,soft_exp_tau20,0.6369454083300744
+s3f,S3F,Sequence-structure-surface fusion,single,gaussian_tau10,0.6387158324186334
+s3f,S3F,Sequence-structure-surface fusion,single,zero_burial_cath_train,0.6604337851857118
+s3f,S3F,Sequence-structure-surface fusion,single,zero_burial_cath_test,0.6590740541552512
+s3f,S3F,Sequence-structure-surface fusion,multi,raw,0.3969278708323923
+s3f,S3F,Sequence-structure-surface fusion,multi,global_freq,0.4390790813252507
+s3f,S3F,Sequence-structure-surface fusion,multi,soft_exp_tau05,0.4915257798196334
+s3f,S3F,Sequence-structure-surface fusion,multi,soft_exp_tau10,0.4965072567210303
+s3f,S3F,Sequence-structure-surface fusion,multi,soft_exp_tau20,0.4846126002145876
+s3f,S3F,Sequence-structure-surface fusion,multi,gaussian_tau10,0.4893719123507101
+s3f,S3F,Sequence-structure-surface fusion,multi,zero_burial_cath_train,0.5212168656371916
+s3f,S3F,Sequence-structure-surface fusion,multi,zero_burial_cath_test,0.5188275814372877

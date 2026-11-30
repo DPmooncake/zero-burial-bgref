@@ -1,0 +1,17 @@
+model_key,model,paradigm,regime,Average_Spearman,Function_Stability,Function_Binding,Function_Expression,Function_Activity,Function_OrganismalFitness,Depth_1,Depth_2,Depth_3,Depth_4,Depth_5+,Low_MSA_depth,Medium_MSA_depth,High_MSA_depth,Taxa_Human,Taxa_Other_Eukaryote,Taxa_Prokaryote,Taxa_Virus
+esm2_650m,ESM-2 (650M),Sequence pLM,Raw,0.415,0.523,0.337,0.415,0.431,0.368,0.423,0.248,0.205,0.163,0.218,0.338,0.411,0.513,0.459,0.486,0.458,0.261
+esm2_650m,ESM-2 (650M),Sequence pLM,Zero-burial,0.44,0.624,0.323,0.426,0.441,0.387,0.468,0.403,0.225,0.164,0.187,0.329,0.456,0.583,0.479,0.531,0.523,0.344
+gemme,GEMME,Evolutionary tree / MSA,Raw,0.455,0.519,0.383,0.438,0.482,0.452,0.448,0.276,0.33,0.341,0.414,0.446,0.474,0.493,0.469,0.516,0.467,0.472
+gemme,GEMME,Evolutionary tree / MSA,Zero-burial,0.433,0.597,0.289,0.402,0.446,0.43,0.448,0.436,0.29,0.287,0.358,0.378,0.487,0.525,0.454,0.528,0.495,0.498
+structuredca,StructureDCA,Structure-informed Potts / DCA,Raw,0.466,0.549,0.42,0.432,0.484,0.445,0.462,0.318,0.35,0.382,0.434,0.451,0.474,0.519,0.472,0.534,0.487,0.469
+structuredca,StructureDCA,Structure-informed Potts / DCA,Zero-burial,0.454,0.642,0.32,0.419,0.47,0.416,0.472,0.49,0.344,0.348,0.392,0.387,0.488,0.575,0.478,0.559,0.53,0.455
+esm_if1,ESM-IF1,Autoregressive inverse folding,Raw,0.422,0.624,0.389,0.407,0.368,0.324,0.44,0.35,0.301,0.294,0.358,0.292,0.427,0.549,0.417,0.502,0.498,0.389
+esm_if1,ESM-IF1,Autoregressive inverse folding,Zero-burial,0.439,0.696,0.354,0.424,0.384,0.337,0.472,0.46,0.303,0.276,0.33,0.281,0.462,0.598,0.442,0.538,0.538,0.423
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,Raw,0.416,0.631,0.334,0.449,0.35,0.313,0.442,0.325,0.251,0.245,0.32,0.369,0.408,0.53,0.437,0.482,0.452,0.414
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,Zero-burial,0.428,0.738,0.289,0.442,0.353,0.317,0.474,0.516,0.253,0.223,0.288,0.333,0.447,0.6,0.458,0.531,0.508,0.452
+pythia,Pythia,Local 3D geometric GNN,Raw,0.408,0.629,0.338,0.427,0.332,0.314,0.43,0.342,0.253,0.254,0.309,0.373,0.401,0.523,0.424,0.486,0.449,0.41
+pythia,Pythia,Local 3D geometric GNN,Zero-burial,0.426,0.725,0.296,0.439,0.346,0.326,0.47,0.476,0.255,0.229,0.283,0.35,0.442,0.59,0.453,0.534,0.499,0.45
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,Raw,0.507,0.653,0.445,0.53,0.476,0.431,0.521,0.394,0.317,0.277,0.332,0.465,0.507,0.58,0.516,0.573,0.549,0.454
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,Zero-burial,0.495,0.711,0.403,0.485,0.46,0.415,0.521,0.5,0.276,0.227,0.301,0.432,0.511,0.611,0.512,0.582,0.579,0.456
+s3f,S3F,Sequence-structure-surface fusion,Raw,0.47,0.594,0.404,0.472,0.468,0.413,0.485,0.328,0.331,0.293,0.337,0.42,0.471,0.551,0.486,0.536,0.512,0.415
+s3f,S3F,Sequence-structure-surface fusion,Zero-burial,0.472,0.661,0.343,0.473,0.466,0.417,0.508,0.439,0.332,0.266,0.286,0.388,0.493,0.598,0.496,0.554,0.553,0.442

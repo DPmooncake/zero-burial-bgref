@@ -1,0 +1,4 @@
+subset,n_domains,n_clusters,background_only_spearman
+All,238,154,0.29
+Single,238,154,0.308
+Multi,131,104,0.38

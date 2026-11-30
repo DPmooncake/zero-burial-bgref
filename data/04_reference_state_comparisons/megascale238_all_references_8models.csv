@@ -1,0 +1,121 @@
+model_key,model,paradigm,subset,regime,regime_label,n_datasets,n_clusters,spearman,pearson
+esm2_650m,ESM-2 (650M),Sequence pLM,all,raw,Raw,238,154,0.497435605451978,0.5061696362343612
+esm2_650m,ESM-2 (650M),Sequence pLM,all,global_freq,Global freq.,238,154,0.5289495570914087,0.5376692487909931
+esm2_650m,ESM-2 (650M),Sequence pLM,all,mobidb,MobiDB,238,154,0.5560758530774811,0.5631052178270184
+esm2_650m,ESM-2 (650M),Sequence pLM,all,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.5679922744342182,0.5749587262288705
+esm2_650m,ESM-2 (650M),Sequence pLM,all,zero_burial,Zero-burial,238,154,0.6145634960354187,0.6194014221572111
+esm2_650m,ESM-2 (650M),Sequence pLM,single,raw,Raw,238,154,0.474739154195356,0.5036663320214727
+esm2_650m,ESM-2 (650M),Sequence pLM,single,global_freq,Global freq.,238,154,0.5022073620479988,0.5312153774264216
+esm2_650m,ESM-2 (650M),Sequence pLM,single,mobidb,MobiDB,238,154,0.537415225296744,0.5669924139343738
+esm2_650m,ESM-2 (650M),Sequence pLM,single,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.5554710570344218,0.5822555005136559
+esm2_650m,ESM-2 (650M),Sequence pLM,single,zero_burial,Zero-burial,238,154,0.6056022437485656,0.6328701490771128
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,raw,Raw,131,104,0.328377530643923,0.3516071622498805
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,global_freq,Global freq.,131,104,0.3893362138626305,0.4115104772369066
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,mobidb,MobiDB,131,104,0.4166742170334597,0.4338654850692772
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,peptone_mpnn_L1,ProteinMPNN L=1 (official),131,104,0.43041889854951887,0.444820293968261
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,zero_burial,Zero-burial,131,104,0.500537948599133,0.5095471490268954
+gemme,GEMME,Evolutionary tree / MSA,all,raw,Raw,238,154,0.5116021842051265,0.5188193327277921
+gemme,GEMME,Evolutionary tree / MSA,all,global_freq,Global freq.,238,154,0.5183844917420283,0.5257364112338548
+gemme,GEMME,Evolutionary tree / MSA,all,mobidb,MobiDB,238,154,0.533746880944292,0.5426820139901641
+gemme,GEMME,Evolutionary tree / MSA,all,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.5631998155515523,0.5705106885789696
+gemme,GEMME,Evolutionary tree / MSA,all,zero_burial,Zero-burial,238,154,0.5939484038575452,0.6040200685881014
+gemme,GEMME,Evolutionary tree / MSA,single,raw,Raw,238,154,0.4628484862389672,0.499651683311636
+gemme,GEMME,Evolutionary tree / MSA,single,global_freq,Global freq.,238,154,0.4609469077616626,0.4976493856285865
+gemme,GEMME,Evolutionary tree / MSA,single,mobidb,MobiDB,238,154,0.4809957846962927,0.5216400734542223
+gemme,GEMME,Evolutionary tree / MSA,single,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.5157329244465751,0.5538825064469466
+gemme,GEMME,Evolutionary tree / MSA,single,zero_burial,Zero-burial,238,154,0.5480681018769259,0.591127082862714
+gemme,GEMME,Evolutionary tree / MSA,multi,raw,Raw,131,104,0.3489838439676375,0.3817600148274203
+gemme,GEMME,Evolutionary tree / MSA,multi,global_freq,Global freq.,131,104,0.404669094674803,0.4284768809579165
+gemme,GEMME,Evolutionary tree / MSA,multi,mobidb,MobiDB,131,104,0.4253460810142477,0.4435976066513342
+gemme,GEMME,Evolutionary tree / MSA,multi,peptone_mpnn_L1,ProteinMPNN L=1 (official),131,104,0.45612141755874663,0.4698859076402408
+gemme,GEMME,Evolutionary tree / MSA,multi,zero_burial,Zero-burial,131,104,0.5184738301042817,0.5276790405700431
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,raw,Raw,238,154,0.5394314008008089,0.5448436667969666
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,global_freq,Global freq.,238,154,0.5575861316718519,0.5604635590986671
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,mobidb,MobiDB,238,154,0.575743638062219,0.5783536841394633
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.5952706237028693,0.5993515741314634
+structuredca,StructureDCA,Structure-informed Potts / DCA,all,zero_burial,Zero-burial,238,154,0.6364200590949709,0.6415692574593981
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,raw,Raw,238,154,0.4991452779238352,0.5163832527562496
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,global_freq,Global freq.,238,154,0.5130480118448508,0.5288057864637574
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,mobidb,MobiDB,238,154,0.5348499735249403,0.5555912391569013
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.5573806392663068,0.5781321423897889
+structuredca,StructureDCA,Structure-informed Potts / DCA,single,zero_burial,Zero-burial,238,154,0.6011047778827802,0.6273457041759112
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,raw,Raw,131,104,0.3744137272204054,0.4149806801496006
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,global_freq,Global freq.,131,104,0.4449188166788462,0.468655332863329
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,mobidb,MobiDB,131,104,0.46245044648144,0.4825897698010124
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,peptone_mpnn_L1,ProteinMPNN L=1 (official),131,104,0.4924293758809932,0.5060677255314368
+structuredca,StructureDCA,Structure-informed Potts / DCA,multi,zero_burial,Zero-burial,131,104,0.5596644784798047,0.5705041769925232
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,raw,Raw,238,154,0.6202183218271764,0.6226874998385938
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,global_freq,Global freq.,238,154,0.640223788327991,0.6408850955180382
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,mobidb,MobiDB,238,154,0.6551874802747534,0.6565360127716523
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.666519764584248,0.6672873668976406
+esm_if1,ESM-IF1,Autoregressive inverse folding,all,zero_burial,Zero-burial,238,154,0.6933902723415801,0.691857947458998
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,raw,Raw,238,154,0.6247691894761055,0.6441569792755312
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,global_freq,Global freq.,238,154,0.6431762083606403,0.6599820093339587
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,mobidb,MobiDB,238,154,0.6587436636320675,0.6770683970127623
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.6724040561812863,0.6891768209514332
+esm_if1,ESM-IF1,Autoregressive inverse folding,single,zero_burial,Zero-burial,238,154,0.6991597492535468,0.7147339906193837
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,raw,Raw,131,104,0.4099492977584048,0.4410958816533814
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,global_freq,Global freq.,131,104,0.4486967243243264,0.4765301077467351
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,mobidb,MobiDB,131,104,0.4685914029854922,0.4959972699653448
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,peptone_mpnn_L1,ProteinMPNN L=1 (official),131,104,0.48340193796224173,0.5080498623374184
+esm_if1,ESM-IF1,Autoregressive inverse folding,multi,zero_burial,Zero-burial,131,104,0.5286921099485311,0.5477553337766733
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,raw,Raw,238,154,0.6122280893778478,0.6032505886842742
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,global_freq,Global freq.,238,154,0.6474758586754884,0.6367780158673929
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,mobidb,MobiDB,238,154,0.6635688580077099,0.6571140555448949
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.6864068846685607,0.6788897706825369
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,all,zero_burial,Zero-burial,238,154,0.728862317739702,0.7227731133662377
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,raw,Raw,238,154,0.6271055343387173,0.6143122603798148
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,global_freq,Global freq.,238,154,0.6588168599011077,0.6451328116808631
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,mobidb,MobiDB,238,154,0.6755474383423368,0.6715198069299085
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.7000747758946186,0.6924282344718109
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,single,zero_burial,Zero-burial,238,154,0.7396857239515371,0.73837547416608
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,raw,Raw,131,104,0.3950578869049269,0.4274053400059978
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,global_freq,Global freq.,131,104,0.473576216609909,0.4973772179101448
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,mobidb,MobiDB,131,104,0.4901702469786185,0.5103232222036801
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,peptone_mpnn_L1,ProteinMPNN L=1 (official),131,104,0.5266277128627173,0.5420451066281881
+proteinmpnn,ProteinMPNN,Graph message-passing inverse folding,multi,zero_burial,Zero-burial,131,104,0.6034629767547439,0.6129426055396157
+pythia,Pythia,Local 3D geometric GNN,all,raw,Raw,238,154,0.6100379807914385,0.6113747593249125
+pythia,Pythia,Local 3D geometric GNN,all,global_freq,Global freq.,238,154,0.6416274453650568,0.6396457207241549
+pythia,Pythia,Local 3D geometric GNN,all,mobidb,MobiDB,238,154,0.6610844215458498,0.6580077765255832
+pythia,Pythia,Local 3D geometric GNN,all,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.6764710986251052,0.6729152708397107
+pythia,Pythia,Local 3D geometric GNN,all,zero_burial,Zero-burial,238,154,0.713409714430947,0.7025961739018123
+pythia,Pythia,Local 3D geometric GNN,single,raw,Raw,238,154,0.614466362809592,0.6366590284631238
+pythia,Pythia,Local 3D geometric GNN,single,global_freq,Global freq.,238,154,0.6465876202432257,0.6636112690086374
+pythia,Pythia,Local 3D geometric GNN,single,mobidb,MobiDB,238,154,0.6687337662232968,0.6850249588074431
+pythia,Pythia,Local 3D geometric GNN,single,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.686541754391884,0.7003920012928175
+pythia,Pythia,Local 3D geometric GNN,single,zero_burial,Zero-burial,238,154,0.7250087391372663,0.7306340307421437
+pythia,Pythia,Local 3D geometric GNN,multi,raw,Raw,131,104,0.3941335325012112,0.4211201133651284
+pythia,Pythia,Local 3D geometric GNN,multi,global_freq,Global freq.,131,104,0.447048525875385,0.4712207460847634
+pythia,Pythia,Local 3D geometric GNN,multi,mobidb,MobiDB,131,104,0.4700691641006826,0.4926700024547103
+pythia,Pythia,Local 3D geometric GNN,multi,peptone_mpnn_L1,ProteinMPNN L=1 (official),131,104,0.490411866018257,0.5095788472654514
+pythia,Pythia,Local 3D geometric GNN,multi,zero_burial,Zero-burial,131,104,0.5500044836798794,0.5599654439556906
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,raw,Raw,238,154,0.6332470720125543,0.646037684779244
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,global_freq,Global freq.,238,154,0.6533228454324704,0.6615222056474434
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,mobidb,MobiDB,238,154,0.6585803794457055,0.6678401134956363
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.6746078401615897,0.6817046371177565
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,all,zero_burial,Zero-burial,238,154,0.6952319850394443,0.6985722984512625
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,raw,Raw,238,154,0.6264654625373285,0.6709060910943343
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,global_freq,Global freq.,238,154,0.6468046227214775,0.6842181592113644
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,mobidb,MobiDB,238,154,0.6483793290461215,0.6894900550745806
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.6693435481854061,0.7053086248486472
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,single,zero_burial,Zero-burial,238,154,0.6851335413864729,0.7187271361462725
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,raw,Raw,131,104,0.4383201938412628,0.4731081139772154
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,global_freq,Global freq.,131,104,0.4841926377604088,0.5114380638833238
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,mobidb,MobiDB,131,104,0.4949273740306781,0.5209019624466696
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,peptone_mpnn_L1,ProteinMPNN L=1 (official),131,104,0.5157660159625435,0.5356761261115731
+prosst_2048,ProSST-2048,Structure-token multimodal pLM,multi,zero_burial,Zero-burial,131,104,0.5597214982601771,0.5719333192192776
+s3f,S3F,Sequence-structure-surface fusion,all,raw,Raw,238,154,0.5805529747527681,0.5846662018176159
+s3f,S3F,Sequence-structure-surface fusion,all,global_freq,Global freq.,238,154,0.6007875936404398,0.6008673606713681
+s3f,S3F,Sequence-structure-surface fusion,all,mobidb,MobiDB,238,154,0.6127947247561516,0.6117716821248218
+s3f,S3F,Sequence-structure-surface fusion,all,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.6287900668784947,0.6277662595141286
+s3f,S3F,Sequence-structure-surface fusion,all,zero_burial,Zero-burial,238,154,0.6567320842268574,0.651178415899623
+s3f,S3F,Sequence-structure-surface fusion,single,raw,Raw,238,154,0.5761524360601818,0.6015734214214568
+s3f,S3F,Sequence-structure-surface fusion,single,global_freq,Global freq.,238,154,0.5950369700222979,0.6160593354336132
+s3f,S3F,Sequence-structure-surface fusion,single,mobidb,MobiDB,238,154,0.6117262395953643,0.6324756227191143
+s3f,S3F,Sequence-structure-surface fusion,single,peptone_mpnn_L1,ProteinMPNN L=1 (official),238,154,0.6293190996861796,0.6499405049638369
+s3f,S3F,Sequence-structure-surface fusion,single,zero_burial,Zero-burial,238,154,0.6604337851857118,0.6767818043811471
+s3f,S3F,Sequence-structure-surface fusion,multi,raw,Raw,131,104,0.3969278708323923,0.4254985433231933
+s3f,S3F,Sequence-structure-surface fusion,multi,global_freq,Global freq.,131,104,0.4390790813252507,0.4617724900938685
+s3f,S3F,Sequence-structure-surface fusion,multi,mobidb,MobiDB,131,104,0.4524365131246203,0.4725552456428325
+s3f,S3F,Sequence-structure-surface fusion,multi,peptone_mpnn_L1,ProteinMPNN L=1 (official),131,104,0.4740364668689506,0.48969614817227625
+s3f,S3F,Sequence-structure-surface fusion,multi,zero_burial,Zero-burial,131,104,0.5212168656371916,0.5276120114867384
