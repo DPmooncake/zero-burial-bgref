@@ -50,7 +50,7 @@ def main() -> None:
         assert np.isclose(e_raw["spec_epi_132"], e_zb["spec_epi_132"], atol=1e-9)
     print("MegaScale-D pairwise epistasis invariance (total & specific): verified exact (delta = 0.000).")
 
-    print("\n=== 2. External Crystal (S669, PTMUL) & <30% CATH Low-Homology (Table S3b, Fig. 3, Fig. S3) ===")
+    print("\n=== 2. External PDB (S669, PTMUL) & <30% CATH Low-Homology (Table S3b, Fig. 3, Fig. S3) ===")
     ext = pd.read_csv(DATA_DIR / "03_external_crystal_and_engineering" / "external_s669_ptmul_summary_8models.csv")
     pdb_boot = pd.read_csv(DATA_DIR / "03_external_crystal_and_engineering" / "external_s669_ptmul_pdb_bootstrap_8models.csv")
     ms30 = pd.read_csv(DATA_DIR / "02_megascale_stability_and_epistasis" / "megascale_lt30_cath_8models.csv")
@@ -139,7 +139,7 @@ def main() -> None:
     assert len(off) == 95 and len(nat) == 59 and len(comp) == 33 and len(zsc) == 3
     assert (nat["d_stab"] > 0).all()
     print(
-        f"Extended ProteinGym Stability: 30/30 families CI > 0; 95 official models = "
+        f"Extended ProteinGym Stability: 30/30 models CI > 0; 95 official models = "
         f"59 un-averaged natural-log (59/59 positive, median {nat['d_stab'].median():+.3f}) "
         f"+ 33 length-averaged/compressed + 3 z-scored hybrid ensembles."
     )

@@ -68,7 +68,7 @@ python -m bgref \
 
 ## Scope and Practical Guidance
 
-1. **Score scale**: Designed for **un-averaged natural log-odds** (base $e$) from unsupervised / self-supervised natural-protein models. Do not apply unit-weight ($\alpha = 1.0$) subtraction directly to length-averaged scores, $z$-scored ensembles, or stability-calibrated supervised and biophysical $\Delta\Delta G$ predictors.
+1. **Score scale**: Designed for **un-averaged natural log-odds** (base $e$) from unsupervised / self-supervised natural-protein models. Do not apply unit-weight ($\alpha = 1.0$) subtraction directly to length-averaged scores, $z$-scored ensembles, or stability-calibrated supervised and biophysical $\Delta\Delta G$ models.
 2. **Target phenotype**: Recommended for **thermodynamic folding stability ($\Delta\Delta G$)** prediction. Because $P_0(a)$ reflects natural solvent-exposed amino-acid preferences (including solubility and interface constraints), subtracting it globally can degrade predictions on solvent-exposed binding, expression, or live-cell abundance assays.
 
 ---
@@ -132,9 +132,9 @@ python scripts/verify_manuscript_tables.py
 | **ProteinMPNN** | Message-passing inv. folding | `v_48_020.pt` ([dauparas/ProteinMPNN](https://github.com/dauparas/ProteinMPNN)) | Full-sequence $\Delta\ln P$ averaged over 8 random orders (multiply length-averaged outputs by $L$) |
 | **Pythia** | Local 3D geometric GNN | `pythia-c.pt` + `pythia-p.pt` ([Wublab/Pythia](https://github.com/Wublab/Pythia)) | Equal-weight ensemble masked-marginal $\Delta\ln P$ |
 | **ProSST-2048** | Structure-token multimodal pLM | `ProSST-2048` ([ai4protein/ProSST](https://github.com/ai4protein/ProSST)) | Structure-tokenized masked-marginal $\Delta\ln P$ |
-| **S3F** | Seq.--struct.--surface fusion | `s3f.pth` ([DeepGraphLearning/S3F](https://github.com/DeepGraphLearning/S3F)) | Official $\mathrm{pLDDT}\ge 70$ (AF2) / `fusion_only` (crystal PDB) |
+| **S3F** | Seq.--struct.--surface fusion | `s3f.pth` ([DeepGraphLearning/S3F](https://github.com/DeepGraphLearning/S3F)) | Official $\mathrm{pLDDT}\ge 70$ (AF2) / `fusion_only` (experimental PDB) |
 
-> **Important scale note for upstream scripts**: Some official inverse-folding CLI scripts (notably ProteinMPNN and ESM-IF1 `score_log_likelihoods.py`) report **length-averaged** negative log-likelihoods (`score / L`) by default. Before applying `bgref` at fixed $\alpha = 1.0$, multiply by sequence length $L$ so the score is on the **un-averaged natural log-odds** scale ($\Delta\ln P$). Similarly, disable post-hoc RSA reweighting for StructureDCA when evaluating pure evolutionary/structural log-odds.
+> **Important scale and baseline notes for upstream scripts**: Some official inverse-folding CLI scripts (notably ProteinMPNN and ESM-IF1 `score_log_likelihoods.py`) report **length-averaged** negative log-likelihoods (`score / L`) by default. Before applying `bgref` at fixed $\alpha = 1.0$, multiply by sequence length $L$ so the score is on the **un-averaged natural log-odds** scale ($\Delta\ln P$). Similarly, disable post-hoc RSA reweighting for StructureDCA when evaluating pure evolutionary/structural log-odds. For the published Dutton et al. (2024) $L=1$ ESM-IF1 baseline (`peptone_esmif_L1` in `data/04_reference_state_comparisons/reference_20aa_vectors.csv`), values follow their official initiator-methionine-adjusted vector (`coeff_esmif.csv`) rather than `coeff_esmif_raw.csv`.
 
 ---
 

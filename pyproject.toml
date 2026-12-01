@@ -25,6 +25,10 @@ sasa = ["biopython>=1.80"]
 [project.scripts]
 bgref = "bgref.core:main"
 
+[project.urls]
+Homepage = "https://github.com/DPmooncake/zero-burial-bgref"
+Repository = "https://github.com/DPmooncake/zero-burial-bgref"
+
 [tool.setuptools.packages.find]
 include = ["bgref*"]
 
