@@ -1,11 +1,11 @@
 # Zero-Burial Background Reference (`bgref`)
 
-[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.12.01.770148-b31b1b.svg)](https://doi.org/10.64898/2026.12.01.770148)
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.12.01.770148-b31b1b.svg)](https://www.biorxiv.org/content/10.64898/2026.12.01.770148v1)
 
 Official code, statistical reference parameters, and benchmark summary data for:
 
 > **Zero-burial background calibration improves zero-shot protein stability prediction across modeling paradigms**  
-> Yijie Ren, Zhenya Chen\*, and Yi-Xin Huo\* (*bioRxiv*, 2026; doi: [10.64898/2026.12.01.770148](https://doi.org/10.64898/2026.12.01.770148))
+> Yijie Ren, Zhenya Chen\*, and Yi-Xin Huo\* (*bioRxiv*, 2026; doi: [10.64898/2026.12.01.770148](https://www.biorxiv.org/content/10.64898/2026.12.01.770148v1))
 
 Self-supervised protein models across sequence, evolutionary, Potts, inverse-folding, geometric, and multimodal paradigms share a similar 20-amino-acid background bias when predicting folding stability ($\Delta\Delta G$). Extrapolating residue log-frequencies in folded CATH v4.3 domains toward vanishing non-local $C_\alpha$ contacts ($n_{\mathrm{soft}} \to 0$) yields a fixed, label-free statistical reference $P_0(a)$:
 
@@ -196,6 +196,6 @@ Raw protein structures and experimental benchmarks are publicly available from t
   journal = {bioRxiv},
   year    = {2026},
   doi     = {10.64898/2026.12.01.770148},
-  url     = {https://doi.org/10.64898/2026.12.01.770148}
+  url     = {https://www.biorxiv.org/content/10.64898/2026.12.01.770148v1}
 }
 ```

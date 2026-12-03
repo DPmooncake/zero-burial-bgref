@@ -28,7 +28,7 @@ bgref = "bgref.core:main"
 [project.urls]
 Homepage = "https://github.com/DPmooncake/zero-burial-bgref"
 Repository = "https://github.com/DPmooncake/zero-burial-bgref"
-Paper = "https://doi.org/10.64898/2026.12.01.770148"
+Paper = "https://www.biorxiv.org/content/10.64898/2026.12.01.770148v1"
 
 [tool.setuptools.packages.find]
 include = ["bgref*"]
