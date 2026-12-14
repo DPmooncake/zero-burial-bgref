@@ -1,0 +1,121 @@
+model_key,model,paradigm,subset,regime,regime_label,n_datasets,n_clusters,spearman,pearson
+esm2_650m,ESM-2 (650M),Sequence pLM,all,raw,Raw,238,154,0.49743560545197807,0.5061696362343611
+esm2_650m,ESM-2 (650M),Sequence pLM,all,global_freq,Global freq.,238,154,0.5288411551270029,0.5375535002832602
+esm2_650m,ESM-2 (650M),Sequence pLM,all,mobidb,MobiDB,238,154,0.5560758530774812,0.5631052178270184
+esm2_650m,ESM-2 (650M),Sequence pLM,all,vexp_hard,Vexp hard,238,154,0.6005775024485893,0.6061322190101114
+esm2_650m,ESM-2 (650M),Sequence pLM,all,zero_burial,Zero-burial,238,154,0.61429064335104,0.6191857241103894
+esm2_650m,ESM-2 (650M),Sequence pLM,single,raw,Raw,238,154,0.4747391541953561,0.5036663320214728
+esm2_650m,ESM-2 (650M),Sequence pLM,single,global_freq,Global freq.,238,154,0.5020884618796961,0.5310859816143486
+esm2_650m,ESM-2 (650M),Sequence pLM,single,mobidb,MobiDB,238,154,0.5374152252967441,0.5669924139343738
+esm2_650m,ESM-2 (650M),Sequence pLM,single,vexp_hard,Vexp hard,238,154,0.5914367483849959,0.6189155362689855
+esm2_650m,ESM-2 (650M),Sequence pLM,single,zero_burial,Zero-burial,238,154,0.6052425145618682,0.6325913075628358
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,raw,Raw,131,104,0.32837753064392305,0.3516071622498806
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,global_freq,Global freq.,131,104,0.3891629246010793,0.4113328846788321
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,mobidb,MobiDB,131,104,0.41667421703345975,0.4338654850692772
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,vexp_hard,Vexp hard,131,104,0.4758820652736514,0.48860115451438474
+esm2_650m,ESM-2 (650M),Sequence pLM,multi,zero_burial,Zero-burial,131,104,0.5002195679324271,0.5093213039932376
+gemme,GEMME,Evolutionary tree / MSA,all,raw,Raw,238,154,0.5116021842051266,0.5188193327277922
+gemme,GEMME,Evolutionary tree / MSA,all,global_freq,Global freq.,238,154,0.5183091562914138,0.5256483103642063
+gemme,GEMME,Evolutionary tree / MSA,all,mobidb,MobiDB,238,154,0.5337468810247401,0.5426820139901641
+gemme,GEMME,Evolutionary tree / MSA,all,vexp_hard,Vexp hard,238,154,0.5889019570175538,0.5971348893295291
+gemme,GEMME,Evolutionary tree / MSA,all,zero_burial,Zero-burial,238,154,0.5937128615532392,0.6037957582797855
+gemme,GEMME,Evolutionary tree / MSA,single,raw,Raw,238,154,0.46284848623896724,0.4996516833116362
+gemme,GEMME,Evolutionary tree / MSA,single,global_freq,Global freq.,238,154,0.4608809077696818,0.4975632229987897
+gemme,GEMME,Evolutionary tree / MSA,single,mobidb,MobiDB,238,154,0.48099578469629284,0.5216400734542223
+gemme,GEMME,Evolutionary tree / MSA,single,vexp_hard,Vexp hard,238,154,0.5442805470676982,0.5851990570722568
+gemme,GEMME,Evolutionary tree / MSA,single,zero_burial,Zero-burial,238,154,0.5477694771373711,0.5908628514976173
+gemme,GEMME,Evolutionary tree / MSA,multi,raw,Raw,131,104,0.34898384396763754,0.3817600148274203
+gemme,GEMME,Evolutionary tree / MSA,multi,global_freq,Global freq.,131,104,0.40454749924771427,0.4283232050140764
+gemme,GEMME,Evolutionary tree / MSA,multi,mobidb,MobiDB,131,104,0.42534608176527794,0.4435976066513343
+gemme,GEMME,Evolutionary tree / MSA,multi,vexp_hard,Vexp hard,131,104,0.500007241274839,0.5120423194184045
+gemme,GEMME,Evolutionary tree / MSA,multi,zero_burial,Zero-burial,131,104,0.5180828471389887,0.5274666804309244
+structuredca,StructureDCA,Structure-informed DCA,all,raw,Raw,238,154,0.5394314008008089,0.5448436667969666
+structuredca,StructureDCA,Structure-informed DCA,all,global_freq,Global freq.,238,154,0.5574778832984144,0.5603575454565384
+structuredca,StructureDCA,Structure-informed DCA,all,mobidb,MobiDB,238,154,0.5757436380622191,0.5783536841394634
+structuredca,StructureDCA,Structure-informed DCA,all,vexp_hard,Vexp hard,238,154,0.6273502705770454,0.6321132387665929
+structuredca,StructureDCA,Structure-informed DCA,all,zero_burial,Zero-burial,238,154,0.6362052992574099,0.6413579428930889
+structuredca,StructureDCA,Structure-informed DCA,single,raw,Raw,238,154,0.4991452779238353,0.5163832527562496
+structuredca,StructureDCA,Structure-informed DCA,single,global_freq,Global freq.,238,154,0.5129398386697239,0.5286910472207181
+structuredca,StructureDCA,Structure-informed DCA,single,mobidb,MobiDB,238,154,0.5348499735249403,0.5555912391569016
+structuredca,StructureDCA,Structure-informed DCA,single,vexp_hard,Vexp hard,238,154,0.592964667433724,0.6175261016266733
+structuredca,StructureDCA,Structure-informed DCA,single,zero_burial,Zero-burial,238,154,0.6008461299496978,0.62708046702234
+structuredca,StructureDCA,Structure-informed DCA,multi,raw,Raw,131,104,0.3744137272204054,0.41498068014960066
+structuredca,StructureDCA,Structure-informed DCA,multi,global_freq,Global freq.,131,104,0.4446968265124362,0.46847151252676
+structuredca,StructureDCA,Structure-informed DCA,multi,mobidb,MobiDB,131,104,0.4624504464814401,0.4825897698010123
+structuredca,StructureDCA,Structure-informed DCA,multi,vexp_hard,Vexp hard,131,104,0.5424938332676307,0.5544830995785279
+structuredca,StructureDCA,Structure-informed DCA,multi,zero_burial,Zero-burial,131,104,0.5594132373825649,0.5703128056758037
+esm_if1,ESM-IF1,Inverse folding,all,raw,Raw,238,154,0.6202183218271765,0.622687499838594
+esm_if1,ESM-IF1,Inverse folding,all,global_freq,Global freq.,238,154,0.640164504339809,0.6408283829565713
+esm_if1,ESM-IF1,Inverse folding,all,mobidb,MobiDB,238,154,0.6551874802747535,0.6565360127716525
+esm_if1,ESM-IF1,Inverse folding,all,vexp_hard,Vexp hard,238,154,0.6810843972847563,0.679905775074953
+esm_if1,ESM-IF1,Inverse folding,all,zero_burial,Zero-burial,238,154,0.6931683306977263,0.6916619499041888
+esm_if1,ESM-IF1,Inverse folding,single,raw,Raw,238,154,0.6247691894761056,0.6441569792755312
+esm_if1,ESM-IF1,Inverse folding,single,global_freq,Global freq.,238,154,0.6431165337516072,0.6599184384671782
+esm_if1,ESM-IF1,Inverse folding,single,mobidb,MobiDB,238,154,0.6587436636320677,0.6770683970127626
+esm_if1,ESM-IF1,Inverse folding,single,vexp_hard,Vexp hard,238,154,0.6872945901474425,0.7026967181299888
+esm_if1,ESM-IF1,Inverse folding,single,zero_burial,Zero-burial,238,154,0.6989152891893323,0.7145222348762046
+esm_if1,ESM-IF1,Inverse folding,multi,raw,Raw,131,104,0.4099492977584048,0.4410958816533814
+esm_if1,ESM-IF1,Inverse folding,multi,global_freq,Global freq.,131,104,0.4485870856549182,0.47645327576589297
+esm_if1,ESM-IF1,Inverse folding,multi,mobidb,MobiDB,131,104,0.4685914029854923,0.4959972699653448
+esm_if1,ESM-IF1,Inverse folding,multi,vexp_hard,Vexp hard,131,104,0.5085645107626068,0.5297720870195077
+esm_if1,ESM-IF1,Inverse folding,multi,zero_burial,Zero-burial,131,104,0.5284683360455593,0.5475091814773371
+proteinmpnn,ProteinMPNN,Inverse folding,all,raw,Raw,238,154,0.6122280893778479,0.6032505886842743
+proteinmpnn,ProteinMPNN,Inverse folding,all,global_freq,Global freq.,238,154,0.6473391918747411,0.6366417727731503
+proteinmpnn,ProteinMPNN,Inverse folding,all,mobidb,MobiDB,238,154,0.6635688580077101,0.657114055544895
+proteinmpnn,ProteinMPNN,Inverse folding,all,vexp_hard,Vexp hard,238,154,0.7224218560354572,0.7159820219434412
+proteinmpnn,ProteinMPNN,Inverse folding,all,zero_burial,Zero-burial,238,154,0.7286594507753354,0.722597324188241
+proteinmpnn,ProteinMPNN,Inverse folding,single,raw,Raw,238,154,0.6271055343387175,0.6143122603798149
+proteinmpnn,ProteinMPNN,Inverse folding,single,global_freq,Global freq.,238,154,0.6586787173299158,0.6449837696681784
+proteinmpnn,ProteinMPNN,Inverse folding,single,mobidb,MobiDB,238,154,0.6755474383423369,0.6715198069299085
+proteinmpnn,ProteinMPNN,Inverse folding,single,vexp_hard,Vexp hard,238,154,0.7364074064534216,0.7331160481209361
+proteinmpnn,ProteinMPNN,Inverse folding,single,zero_burial,Zero-burial,238,154,0.7394434037122866,0.7381667602974916
+proteinmpnn,ProteinMPNN,Inverse folding,multi,raw,Raw,131,104,0.39505788690492694,0.4274053400059979
+proteinmpnn,ProteinMPNN,Inverse folding,multi,global_freq,Global freq.,131,104,0.473376997787415,0.49717719958145123
+proteinmpnn,ProteinMPNN,Inverse folding,multi,mobidb,MobiDB,131,104,0.49017024697861855,0.5103232222036801
+proteinmpnn,ProteinMPNN,Inverse folding,multi,vexp_hard,Vexp hard,131,104,0.5869166756638512,0.5995562071222701
+proteinmpnn,ProteinMPNN,Inverse folding,multi,zero_burial,Zero-burial,131,104,0.6031103946799435,0.6126972129444114
+pythia,Pythia,Self-supervised 3D,all,raw,Raw,238,154,0.6100379807914386,0.6113747593249126
+pythia,Pythia,Self-supervised 3D,all,global_freq,Global freq.,238,154,0.6415371875668086,0.6395669373153886
+pythia,Pythia,Self-supervised 3D,all,mobidb,MobiDB,238,154,0.6610844215458499,0.6580077765255833
+pythia,Pythia,Self-supervised 3D,all,vexp_hard,Vexp hard,238,154,0.6996613726540549,0.6901271426151052
+pythia,Pythia,Self-supervised 3D,all,zero_burial,Zero-burial,238,154,0.7130822751238011,0.7023208143185272
+pythia,Pythia,Self-supervised 3D,single,raw,Raw,238,154,0.6144663628095922,0.6366590284631239
+pythia,Pythia,Self-supervised 3D,single,global_freq,Global freq.,238,154,0.646492764528319,0.6635260789350084
+pythia,Pythia,Self-supervised 3D,single,mobidb,MobiDB,238,154,0.6687337662232969,0.6850249588074432
+pythia,Pythia,Self-supervised 3D,single,vexp_hard,Vexp hard,238,154,0.711865212213114,0.7188699213126939
+pythia,Pythia,Self-supervised 3D,single,zero_burial,Zero-burial,238,154,0.7246315727958766,0.7303331181129327
+pythia,Pythia,Self-supervised 3D,multi,raw,Raw,131,104,0.3941335325012112,0.4211201133651284
+pythia,Pythia,Self-supervised 3D,multi,global_freq,Global freq.,131,104,0.4469467621477538,0.47110820319312263
+pythia,Pythia,Self-supervised 3D,multi,mobidb,MobiDB,131,104,0.47006916410068256,0.4926700024547104
+pythia,Pythia,Self-supervised 3D,multi,vexp_hard,Vexp hard,131,104,0.526156420327026,0.5398419484750165
+pythia,Pythia,Self-supervised 3D,multi,zero_burial,Zero-burial,131,104,0.5496495694638401,0.5596250033583868
+prosst_2048,ProSST-2048,Structure-tokenized pLM,all,raw,Raw,238,154,0.6332470720125541,0.6460376847792441
+prosst_2048,ProSST-2048,Structure-tokenized pLM,all,global_freq,Global freq.,238,154,0.6532463889275962,0.661459333922429
+prosst_2048,ProSST-2048,Structure-tokenized pLM,all,mobidb,MobiDB,238,154,0.6585803794457057,0.6678401134956364
+prosst_2048,ProSST-2048,Structure-tokenized pLM,all,vexp_hard,Vexp hard,238,154,0.6914535470688727,0.6933913145145288
+prosst_2048,ProSST-2048,Structure-tokenized pLM,all,zero_burial,Zero-burial,238,154,0.6950977621385309,0.69845938889322
+prosst_2048,ProSST-2048,Structure-tokenized pLM,single,raw,Raw,238,154,0.6264654625373286,0.6709060910943345
+prosst_2048,ProSST-2048,Structure-tokenized pLM,single,global_freq,Global freq.,238,154,0.6467196519596862,0.6841529308840375
+prosst_2048,ProSST-2048,Structure-tokenized pLM,single,mobidb,MobiDB,238,154,0.6483793290461216,0.6894900550745807
+prosst_2048,ProSST-2048,Structure-tokenized pLM,single,vexp_hard,Vexp hard,238,154,0.6856200996353549,0.7158675710355586
+prosst_2048,ProSST-2048,Structure-tokenized pLM,single,zero_burial,Zero-burial,238,154,0.6850078750334648,0.7186065138185734
+prosst_2048,ProSST-2048,Structure-tokenized pLM,multi,raw,Raw,131,104,0.43832019384126286,0.47310811397721547
+prosst_2048,ProSST-2048,Structure-tokenized pLM,multi,global_freq,Global freq.,131,104,0.48403327245886707,0.5113304176984061
+prosst_2048,ProSST-2048,Structure-tokenized pLM,multi,mobidb,MobiDB,131,104,0.49492737403067816,0.5209019624466698
+prosst_2048,ProSST-2048,Structure-tokenized pLM,multi,vexp_hard,Vexp hard,131,104,0.5448977625401626,0.559902615288504
+prosst_2048,ProSST-2048,Structure-tokenized pLM,multi,zero_burial,Zero-burial,131,104,0.5594716892414946,0.571781462182134
+s3f,S3F,Multimodal seq+struct,all,raw,Raw,238,154,0.5786380013138247,0.5839687661242905
+s3f,S3F,Multimodal seq+struct,all,global_freq,Global freq.,238,154,0.5987479444207003,0.6002602224459411
+s3f,S3F,Multimodal seq+struct,all,mobidb,MobiDB,238,154,0.6108232421852602,0.6113075229949491
+s3f,S3F,Multimodal seq+struct,all,vexp_hard,Vexp hard,238,154,0.644837701014177,0.6413059680282852
+s3f,S3F,Multimodal seq+struct,all,zero_burial,Zero-burial,238,154,0.6545753218344572,0.6504492397785407
+s3f,S3F,Multimodal seq+struct,single,raw,Raw,238,154,0.5736907732532972,0.5999579916822386
+s3f,S3F,Multimodal seq+struct,single,global_freq,Global freq.,238,154,0.5924618775662358,0.614449036168561
+s3f,S3F,Multimodal seq+struct,single,mobidb,MobiDB,238,154,0.6090943614474592,0.6309880337641387
+s3f,S3F,Multimodal seq+struct,single,vexp_hard,Vexp hard,238,154,0.6479063919368888,0.665331095407903
+s3f,S3F,Multimodal seq+struct,single,zero_burial,Zero-burial,238,154,0.6576110021979984,0.675048007372766
+s3f,S3F,Multimodal seq+struct,multi,raw,Raw,131,104,0.3971927655421536,0.4262097122173062
+s3f,S3F,Multimodal seq+struct,multi,global_freq,Global freq.,131,104,0.43917582902038,0.4625520483170686
+s3f,S3F,Multimodal seq+struct,multi,mobidb,MobiDB,131,104,0.45275477413191173,0.47356536681832356
+s3f,S3F,Multimodal seq+struct,multi,vexp_hard,Vexp hard,131,104,0.5021950753750123,0.5137321206642005
+s3f,S3F,Multimodal seq+struct,multi,zero_burial,Zero-burial,131,104,0.5211445102959746,0.5284861182368457

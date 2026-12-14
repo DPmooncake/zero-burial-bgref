@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bgref"
-version = "1.0.0"
-description = "Label-free zero-burial statistical background reference for zero-shot protein stability prediction"
+version = "2.0.0"
+description = "Zero-burial statistical background calibration for protein stability prediction across modeling paradigms"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [

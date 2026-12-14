@@ -25,7 +25,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 class TestBgrefCore(unittest.TestCase):
     def test_load_all_bundled_references(self) -> None:
-        for name in ("zero_burial", "global_freq", "mobidb"):
+        for name in (
+            "zero_burial",
+            "global_freq",
+            "mobidb",
+            "cath_surface_rsa05",
+            "proteinmpnn_l1",
+            "esmif1_l1",
+        ):
             ln_p = load_reference(name)
             self.assertEqual(set(ln_p.keys()), set(AA20))
             probs = np.exp(list(ln_p.values()))
@@ -141,7 +148,7 @@ class TestBgrefCore(unittest.TestCase):
                 sys.executable,
                 str(REPO_ROOT / "scripts" / "fit_zero_burial_cath.py"),
                 "--from-bins",
-                str(REPO_ROOT / "data" / "00_reference_distributions" / "cath_empirical_burial_bins.csv"),
+                str(REPO_ROOT / "data" / "reference" / "cath_burial_bins.csv"),
                 "--verify",
                 str(REPO_ROOT / "bgref" / "zero_burial_20aa.csv"),
             ],
@@ -157,9 +164,9 @@ class TestBgrefCore(unittest.TestCase):
                 sys.executable,
                 str(REPO_ROOT / "scripts" / "fit_cath_rsa_surface.py"),
                 "--from-bins",
-                str(REPO_ROOT / "data" / "00_reference_distributions" / "cath_train_rsa_bins.csv"),
+                str(REPO_ROOT / "data" / "reference" / "cath_rsa_bins.csv"),
                 "--verify",
-                str(REPO_ROOT / "data" / "00_reference_distributions" / "cath_rsa_reference_20aa.csv"),
+                str(REPO_ROOT / "data" / "reference" / "cath_rsa_reference_20aa.csv"),
             ],
             cwd=str(REPO_ROOT),
             capture_output=True,
@@ -167,6 +174,16 @@ class TestBgrefCore(unittest.TestCase):
             check=True,
         )
         self.assertIn("PASS", res_rsa.stdout)
+
+    def test_verify_paper_results_script(self) -> None:
+        res = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "scripts" / "verify_paper_results.py")],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertIn("ALL PAPER RESULTS VERIFIED SUCCESSFULLY", res.stdout)
 
 
 if __name__ == "__main__":

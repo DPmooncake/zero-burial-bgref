@@ -27,6 +27,9 @@ _REF_PROB_COLS = {
     "zero_burial": "p0_zero_burial",
     "global_freq": "p_global_freq",
     "mobidb": "p_mobidb_disorder",
+    "cath_surface_rsa05": "p_cath_surface_rsa05",
+    "proteinmpnn_l1": "p_proteinmpnn_l1",
+    "esmif1_l1": "p_esmif1_l1",
 }
 
 
@@ -38,10 +41,10 @@ def load_reference(
 
     Parameters
     ----------
-    name : {"zero_burial", "global_freq", "mobidb"}
+    name : {"zero_burial", "global_freq", "mobidb", "cath_surface_rsa05", "proteinmpnn_l1", "esmif1_l1"}
         Statistical reference distribution to load.
     ref_csv : path-like, optional
-        Custom reference CSV path. Defaults to the bundled CATH v4.3 Table S2 file.
+        Custom reference CSV path. Defaults to the bundled CATH v4.3 Table S3 file.
 
     Returns
     -------
@@ -126,7 +129,7 @@ def apply_zero_burial(
     alpha : float, default=1.0
         Fixed unit scaling factor (default 1.0 requires zero tuning).
     reference : str or dict, default="zero_burial"
-        Reference name ("zero_burial", "global_freq", "mobidb") or custom ln P_ref dict.
+        Reference name (see `load_reference`) or custom ln P_ref dict.
     sep : str, default=":"
         Delimiter separating substitutions in multi-point mutation strings.
     """
@@ -202,7 +205,7 @@ def main(argv: Union[Sequence[str], None] = None) -> None:
     )
     parser.add_argument(
         "--reference",
-        choices=("zero_burial", "global_freq", "mobidb"),
+        choices=tuple(_REF_PROB_COLS.keys()),
         default="zero_burial",
         help="Reference distribution (default: zero_burial).",
     )

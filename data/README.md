@@ -1,37 +1,61 @@
-# Data Directory Guide
+# Manuscript Benchmark and Reference Data
 
-This directory contains the curated numerical tables supporting the manuscript *Zero-burial background calibration improves zero-shot protein stability prediction across modeling paradigms*.
+This directory contains the curated summary tables and histograms supporting all main-text figures (Figures 1--6) and Supporting Information items (Figures S1--S4 and Tables S1--S7).
 
-## Subdirectories
+## `reference/`
 
-- **`00_reference_distributions/`**
-  - `cath_empirical_burial_bins.csv`: Empirical $20 \times 41$ $C_\alpha$ soft-contact burial histogram across 26,205 CATH v4.3 S40 training domains (4,138,599 residues). Used by `scripts/fit_zero_burial_cath.py` to reproduce Table S2 exactly.
-  - `zero_burial_reference_20aa.csv`: Complete 20-AA zero-burial reference parameters ($P_0$, $-\ln P_0$, slope $\hat{\beta}_a$, Global freq., MobiDB, Rose burial; Table S2).
-  - `cath_train_rsa_bins.csv` & `cath_rsa_reference_20aa.csv`: Full-atom Shrake-Rupley RSA histogram and direct surface frequencies ($\mathrm{RSA} \ge 0.5\text{--}0.9$) across 26,203 CATH v4.3 training domains (4,120,765 residues). Used by `scripts/fit_cath_rsa_surface.py`.
-  - `continuous_reference_*`: Sensitivity check across $C_\alpha$ contact-kernel parameterizations ($r_c, \tau$).
+| File | Description | Manuscript Link |
+| :--- | :--- | :--- |
+| `cath_burial_bins.csv` | Empirical residue count histogram across non-local $\mathrm{C}_\alpha$ soft contact density bins ($32{,}757$ CATH v4.3 S40 domains; $5{,}170{,}775$ residues) | Fig. 1B, Methods 2.2 |
+| `cath_rsa_bins.csv` | Full-atom Shrake-Rupley RSA count histogram ($32{,}755$ CATH domains; $5{,}080{,}472$ residues) | Methods 2.2, Section S1.1 |
+| `cath_rsa_reference_20aa.csv` | Direct CATH surface amino acid reference distributions across RSA thresholds | Methods 2.2, Table S5 |
+| `cath_reference_metadata.json` | Domain/residue counts, 30% MMseqs2 cluster count, 5-fold cluster CV, and split-half correlations | Section S1.1 |
+| `reference_distributions_20aa.csv` | Six fixed 20-AA reference distributions, centered $-\ln P_0$, and Tsuboyama et al. 19-AA offsets (in natural-log units) | Table S3 |
+| `reference_pairwise_correlations.csv` | Pairwise 20-AA Pearson correlation matrix among the six fixed reference negative log-frequencies | Fig. 4A |
+| `oat_geometric_sensitivity.csv` | One-at-a-time geometric parameter sensitivity across 24 settings on MegaScale 238, FireProt (HF), and ThermoMutDB 2.0 (HF) | Table S6 |
 
-- **`01_background_bias_audit/`**
-  - `megascale238_20aa_*`: Per-model 20-AA residual bias audit, cross-model bias similarity matrix, $\alpha$ sweep curves (Fig. 1, Fig. S1C), and kernel ablations.
-  - `megascale115_23models_unsupervised_vs_supervised.csv` & `megascale115_scale_matched_lambda_23models.csv`: Negative-control separation of 15 unsupervised models vs. 6 supervised and 2 untrained biophysical $\Delta\Delta G$ models on MegaScale 115 (Fig. S1B, Table S5b).
+## `bias/`
 
-- **`02_megascale_stability_and_epistasis/`**
-  - `megascale238_*`: Cluster-weighted Spearman summaries, CD-HIT-80 paired cluster-bootstrap CIs (Table S3a), matched single- vs. multi-point deltas (131 domains / 104 clusters), burial-stratified metrics (Fig. S2A), and $<30\%$ CATH low-homology MegaScale subset (Table S3b, Fig. S3A).
-  - `megascale_d_double_mutant_epistasis_6models.csv`: MegaScale-D double-mutant total and specific pairwise epistasis invariance audit (Fig. S2B).
+| File | Description | Manuscript Link |
+| :--- | :--- | :--- |
+| `megascale238_20aa_residuals.csv` | Per-model 20-AA mean standardized single-mutant residuals ($s_z - y_z$, macro-averaged across MegaScale 238 domains) | Fig. 1A |
+| `megascale238_bias_audit.csv` | Per-model 20-AA residual RMS and Pearson $r$ against $-\ln P_0$ before and after calibration | Fig. 1A, 1C |
+| `megascale238_rms_bootstrap.csv` | Paired CD-HIT 80% cluster-bootstrap 95% CIs (4,000 draws, seed 42) for 20-AA residual RMS | Fig. 1C |
+| `megascale238_bias_controls.json` | Pairwise residual correlation statistics (median $r = 0.891$ across 28 model pairs) and within-site checks | Results 3.1 |
+| `megascale238_alpha_sweep.csv` | Calibration weight $\alpha \in [0, 2]$ (step 0.05) sweep for 20-AA residual RMS and Spearman $\rho$ gains | Fig. S3 |
 
-- **`03_external_crystal_and_engineering/`**
-  - `external_s669_ptmul_summary_8models.csv` & `external_s669_ptmul_pdb_bootstrap_8models.csv`: S669 ($n=667$, 94 PDBs), PTMUL ($n=914$, 90 PDBs), and S669 $<30\%$ CATH ($n=190$, 12 PDBs) pooled and macro Spearman correlations with mutation-level and PDB-level paired bootstrap 95% CIs (Table S3b, Fig. 3A, Fig. S3A).
-  - `s669_lt30_lopo_8models.csv`: Leave-one-PDB-out checks on S669 $<30\%$ CATH (12/12 positive for all 8 models).
-  - `cath_train_homology_audit.csv`: Global/local MMseqs2 sequence-identity audit of the 94 S669 PDB chains against CATH v4.3 training domains.
-  - `stabilizing_screening_curves_8models.csv` & `stabilizing_discovery_metrics.csv`: Stabilizing variant hit-rate curves at Top 5%--30% (Fig. 3B) and Top-10% subset metrics.
+## `stability/`
 
-- **`04_reference_state_comparisons/`**
-  - `reference_20aa_vectors.csv` & `reference_20aa_correlations.csv`: Unified 20-AA reference vectors (using the official published Dutton et al. 2024 global $L=1$ CSV vectors, with the initiator-methionine-adjusted `coeff_esmif.csv` rather than `coeff_esmif_raw.csv` for `peptone_esmif_L1`) and $6 \times 6$ Pearson correlation matrix (Fig. 4A).
-  - `inverse_folding_peptone_megascale.csv` & `inverse_folding_peptone_external.csv`: Inverse-folding comparisons on MegaScale, S669, and PTMUL (Fig. 4B).
-  - `megascale238_all_references_8models.csv` & `megascale238_all_references_ci_8models.csv`: Cross-paradigm MegaScale 238 reference comparisons across all 8 models (Fig. 4C, Table S3a).
-  - `megascale238_ref_ablation_alpha_tuned_8models.csv`, `megascale238_background_only_baseline.csv`, & `external_rsa_surface_8models.csv`: Fixed $\alpha = 1.0$ vs. oracle $\alpha^*$ direction-versus-magnitude ablations and direct CATH RSA cutoff comparisons (Table S5a).
+| File | Description | Manuscript Link |
+| :--- | :--- | :--- |
+| `megascale238_cluster_summary.csv` | Cluster-weighted Spearman $\rho$ and Pearson $r$ for All, Single-point, and Multi-point MegaScale 238 variants | Fig. 2A, 2B |
+| `megascale238_cluster_deltas.csv` | Cluster-level mean $\Delta\rho$ across eight core models (154 All/Single clusters; 104 Multi clusters) | Fig. 2C |
+| `megascale238_burial_stratified.csv` | MegaScale 238 single-mutant Spearman $\rho$ across Core, Intermediate, and Surface RSA strata | Fig. S1A |
+| `multimetric_stability_summary.csv` | Complete Spearman $\rho$ (with 95% paired bootstrap CIs), Pearson $r$, AUROC, Hit@10% (%), and supervised Spearman baselines across all three stability benchmarks | Table S4 |
+| `within_protein_external.csv` | Within-protein ($n \ge 5$) Spearman $\rho$ on FireProt (HF) (56 chains) and ThermoMutDB 2.0 (HF) (301 protein-split groups) | Results 3.2, Table S4 note |
+| `external_supervised_comparison.csv` | Eight core self-supervised models (Raw and calibrated) versus four MegaScale-supervised models on FireProt (HF) and ThermoMutDB 2.0 (HF) | Fig. 3A |
+| `stabilizing_screening_curves.csv` | Eight-model mean stabilizing mutation hit rates and SE across Top 5--30% candidate budgets | Fig. 3B |
+| `low_homology_lt30_cath.csv` | Performance on benchmark subsets sharing $<30\%$ global sequence identity with CATH v4.3 | Fig. S1B |
+| `fireprot_hf_24models.csv` | Extended FireProt (HF) evaluation across 16 self-supervised, 6 supervised, and 2 biophysical methods | Fig. S2B |
+| `reference_benchmarks_comparison.csv` | Eight-model mean Spearman $\rho$ across seven calibration methods on MegaScale 238, FireProt (HF), and ThermoMutDB 2.0 (HF) | Fig. 4B |
+| `reference_cross_model_gains.csv` | Per-model Spearman gains ($\Delta\rho$ over Raw) on MegaScale 238 across alternative references | Fig. 4C |
+| `megascale238_weight_optimization.csv` | Fixed $\alpha = 1$ versus post hoc optimized $\alpha^* \in [0, 3.5]$ across seven fixed references on MegaScale 238 | Table S5 |
 
-- **`05_proteingym_phenotype_divergence/`**
-  - `proteingym_217_official_summary_8models.csv`, `proteingym_217_paired_bootstrap_8models.csv`, `proteingym_217_per_assay_spearman_8models.csv`: Official two-stage macro-Spearman summaries across all 217 ProteinGym DMS assays, mutation depths D1--D5+, and paired stratified bootstrap CIs (Fig. 5A, Table S4).
-  - `proteingym_217_rsa_stratified_8models.csv`, `proteingym_217_experimental_rsa_20aa_pref.csv`, & `proteingym_217_within_site_rsa_20aa_8models.csv`: Solvent-exposure stratification (Fig. 5B) and model-independent experimental 20-AA surface preference sign reversal (Fig. 5C--D, Table S4). Note: `proteingym_217_experimental_rsa_20aa_pref.csv` aggregates all experimental single mutants ($n=6,814$ on Binding Surface, matching Fig. 5C--D and Table S4: Binding $+0.482 \to -0.657$, Expression $+0.552 \to -0.541$, Stability $+0.832 \to +0.446$), whereas `proteingym_217_within_site_rsa_20aa_8models.csv` evaluates per-model residual bias on the slightly smaller 8-model common intersection ($n=6,767$ on Binding Surface).
-  - `proteingym_217_binding_13assays_8models.csv` & `proteingym_217_reference_macro_8models.csv`: Per-assay analysis of all 13 Binding assays and monotonic reference-strength trajectories (Fig. S4).
-  - `proteingym_30families_stability_ci.csv`, `proteingym_95models_scale_audit.csv`, & `published_proteingym_baselines.csv`: Extended 30-model Stability panel and 95-model official ProteinGym scale-regime audit (Fig. S1A).
+## `phenotypes/`
+
+| File | Description | Manuscript Link |
+| :--- | :--- | :--- |
+| `proteingym217_summary.csv` | Official ProteinGym 217 Spearman $\rho$ across five functional phenotypes and mutation depths D1--D5+ | Fig. 5A, Table S7 |
+| `proteingym217_rsa_stratified.csv` | Single-mutant ProteinGym $\Delta\rho$ stratified by mutated-site RSA (Core, Intermediate, Surface) | Fig. 5B |
+| `proteingym217_exp_pref_corr.csv` | Pearson correlations between experimental 20-AA preferences and $-\ln P_0$ by phenotype and RSA stratum | Fig. 5C |
+| `proteingym217_exp_pref_20aa.csv` | Site-centered experimental 20-AA preferences across phenotypes and RSA strata | Fig. 5D |
+| `proteingym_stability_30models.csv` | Extended 30-model evaluation across 66 ProteinGym Stability assays with UniProt bootstrap 95% CIs | Fig. S2A |
+| `proteingym_binding_13assays.csv` | Per-assay $\Delta\rho$ and substitution-event core percentages (`all_site_core_frac`) across 13 ProteinGym Binding assays | Fig. S4A |
+| `proteingym_reference_tradeoff.csv` | Six background references compared on 66 Stability and 13 Binding assays | Fig. S4B |
+
+## `supervised/`
+
+| File | Description | Manuscript Link |
+| :--- | :--- | :--- |
+| `supervised_shift_summary.csv` | Correlation summary for ProteinMPNN $\to$ ThermoMPNN and ESM-IF1 $\to$ ProteinDPO on 411 HF chains (and 472-chain sensitivity check) | Fig. 6, Section S1.4 |
+| `supervised_shift_20aa.csv` | 20-AA mean standardized score shifts ($z_{\mathrm{pre}} - z_{\mathrm{sup}}$) across 1,622,638 single substitutions on 411 ThermoMutDB 2.0 (HF) chains | Fig. 6 |

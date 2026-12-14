@@ -1,0 +1,97 @@
+model_key,model,paradigm,burial_bin,regime,n_datasets,n_clusters,spearman
+esm2_650m,ESM-2 (650M),Sequence pLM,core_rsa_lt_02,raw,238,154,0.524210741385037
+esm2_650m,ESM-2 (650M),Sequence pLM,core_rsa_lt_02,global_freq,238,154,0.5639720390564793
+esm2_650m,ESM-2 (650M),Sequence pLM,core_rsa_lt_02,mobidb,238,154,0.5924519988196993
+esm2_650m,ESM-2 (650M),Sequence pLM,core_rsa_lt_02,zero_burial,238,154,0.6584009518808885
+esm2_650m,ESM-2 (650M),Sequence pLM,mid_rsa_02_05,raw,238,154,0.3675281537792607
+esm2_650m,ESM-2 (650M),Sequence pLM,mid_rsa_02_05,global_freq,238,154,0.4117892846349664
+esm2_650m,ESM-2 (650M),Sequence pLM,mid_rsa_02_05,mobidb,238,154,0.4473140494874205
+esm2_650m,ESM-2 (650M),Sequence pLM,mid_rsa_02_05,zero_burial,238,154,0.5288187724000921
+esm2_650m,ESM-2 (650M),Sequence pLM,surface_rsa_ge_05,raw,238,154,0.29970852536026776
+esm2_650m,ESM-2 (650M),Sequence pLM,surface_rsa_ge_05,global_freq,238,154,0.3355568681526201
+esm2_650m,ESM-2 (650M),Sequence pLM,surface_rsa_ge_05,mobidb,238,154,0.3461082468940503
+esm2_650m,ESM-2 (650M),Sequence pLM,surface_rsa_ge_05,zero_burial,238,154,0.3976533438985912
+gemme,GEMME,Evolutionary tree / MSA,core_rsa_lt_02,raw,238,154,0.5274714731072315
+gemme,GEMME,Evolutionary tree / MSA,core_rsa_lt_02,global_freq,238,154,0.5415122806141273
+gemme,GEMME,Evolutionary tree / MSA,core_rsa_lt_02,mobidb,238,154,0.5649546977056988
+gemme,GEMME,Evolutionary tree / MSA,core_rsa_lt_02,zero_burial,238,154,0.6507745774973019
+gemme,GEMME,Evolutionary tree / MSA,mid_rsa_02_05,raw,238,154,0.3313758478830504
+gemme,GEMME,Evolutionary tree / MSA,mid_rsa_02_05,global_freq,238,154,0.3527831248874797
+gemme,GEMME,Evolutionary tree / MSA,mid_rsa_02_05,mobidb,238,154,0.37486315770235346
+gemme,GEMME,Evolutionary tree / MSA,mid_rsa_02_05,zero_burial,238,154,0.46558395583539275
+gemme,GEMME,Evolutionary tree / MSA,surface_rsa_ge_05,raw,238,154,0.23912877071035774
+gemme,GEMME,Evolutionary tree / MSA,surface_rsa_ge_05,global_freq,238,154,0.2508219740830547
+gemme,GEMME,Evolutionary tree / MSA,surface_rsa_ge_05,mobidb,238,154,0.23822983654272253
+gemme,GEMME,Evolutionary tree / MSA,surface_rsa_ge_05,zero_burial,238,154,0.26790410396481995
+structuredca,StructureDCA,Structure-informed DCA,core_rsa_lt_02,raw,238,154,0.5280101533866025
+structuredca,StructureDCA,Structure-informed DCA,core_rsa_lt_02,global_freq,238,154,0.5550133152358853
+structuredca,StructureDCA,Structure-informed DCA,core_rsa_lt_02,mobidb,238,154,0.5809648144884378
+structuredca,StructureDCA,Structure-informed DCA,core_rsa_lt_02,zero_burial,238,154,0.6733982287164377
+structuredca,StructureDCA,Structure-informed DCA,mid_rsa_02_05,raw,238,154,0.3998617549524519
+structuredca,StructureDCA,Structure-informed DCA,mid_rsa_02_05,global_freq,238,154,0.4348102126670691
+structuredca,StructureDCA,Structure-informed DCA,mid_rsa_02_05,mobidb,238,154,0.4575267180357815
+structuredca,StructureDCA,Structure-informed DCA,mid_rsa_02_05,zero_burial,238,154,0.5378011470256675
+structuredca,StructureDCA,Structure-informed DCA,surface_rsa_ge_05,raw,238,154,0.23357788173369295
+structuredca,StructureDCA,Structure-informed DCA,surface_rsa_ge_05,global_freq,238,154,0.26462502527778176
+structuredca,StructureDCA,Structure-informed DCA,surface_rsa_ge_05,mobidb,238,154,0.26285066038076527
+structuredca,StructureDCA,Structure-informed DCA,surface_rsa_ge_05,zero_burial,238,154,0.30970949641396656
+esm_if1,ESM-IF1,Inverse folding,core_rsa_lt_02,raw,238,154,0.538964016172569
+esm_if1,ESM-IF1,Inverse folding,core_rsa_lt_02,global_freq,238,154,0.5554427842205208
+esm_if1,ESM-IF1,Inverse folding,core_rsa_lt_02,mobidb,238,154,0.5761416860649465
+esm_if1,ESM-IF1,Inverse folding,core_rsa_lt_02,zero_burial,238,154,0.6258193039595086
+esm_if1,ESM-IF1,Inverse folding,mid_rsa_02_05,raw,238,154,0.5174458541538363
+esm_if1,ESM-IF1,Inverse folding,mid_rsa_02_05,global_freq,238,154,0.5470958251713871
+esm_if1,ESM-IF1,Inverse folding,mid_rsa_02_05,mobidb,238,154,0.5689095378677377
+esm_if1,ESM-IF1,Inverse folding,mid_rsa_02_05,zero_burial,238,154,0.6256012081022243
+esm_if1,ESM-IF1,Inverse folding,surface_rsa_ge_05,raw,238,154,0.43420153507789067
+esm_if1,ESM-IF1,Inverse folding,surface_rsa_ge_05,global_freq,238,154,0.45957226412758884
+esm_if1,ESM-IF1,Inverse folding,surface_rsa_ge_05,mobidb,238,154,0.4650314317517545
+esm_if1,ESM-IF1,Inverse folding,surface_rsa_ge_05,zero_burial,238,154,0.5162616768006323
+proteinmpnn,ProteinMPNN,Inverse folding,core_rsa_lt_02,raw,238,154,0.4918575959677458
+proteinmpnn,ProteinMPNN,Inverse folding,core_rsa_lt_02,global_freq,238,154,0.5167188263343522
+proteinmpnn,ProteinMPNN,Inverse folding,core_rsa_lt_02,mobidb,238,154,0.548228078670539
+proteinmpnn,ProteinMPNN,Inverse folding,core_rsa_lt_02,zero_burial,238,154,0.6594151686998624
+proteinmpnn,ProteinMPNN,Inverse folding,mid_rsa_02_05,raw,238,154,0.528379850528486
+proteinmpnn,ProteinMPNN,Inverse folding,mid_rsa_02_05,global_freq,238,154,0.5821833543908405
+proteinmpnn,ProteinMPNN,Inverse folding,mid_rsa_02_05,mobidb,238,154,0.6022955588869342
+proteinmpnn,ProteinMPNN,Inverse folding,mid_rsa_02_05,zero_burial,238,154,0.6808246075322266
+proteinmpnn,ProteinMPNN,Inverse folding,surface_rsa_ge_05,raw,238,154,0.4675612550909302
+proteinmpnn,ProteinMPNN,Inverse folding,surface_rsa_ge_05,global_freq,238,154,0.520090601451558
+proteinmpnn,ProteinMPNN,Inverse folding,surface_rsa_ge_05,mobidb,238,154,0.518282919673891
+proteinmpnn,ProteinMPNN,Inverse folding,surface_rsa_ge_05,zero_burial,238,154,0.5930401296394552
+pythia,Pythia,Self-supervised 3D,core_rsa_lt_02,raw,238,154,0.5594874321942213
+pythia,Pythia,Self-supervised 3D,core_rsa_lt_02,global_freq,238,154,0.5842875930474106
+pythia,Pythia,Self-supervised 3D,core_rsa_lt_02,mobidb,238,154,0.6015362034477478
+pythia,Pythia,Self-supervised 3D,core_rsa_lt_02,zero_burial,238,154,0.6528286642302609
+pythia,Pythia,Self-supervised 3D,mid_rsa_02_05,raw,238,154,0.5012935701674942
+pythia,Pythia,Self-supervised 3D,mid_rsa_02_05,global_freq,238,154,0.550358729037395
+pythia,Pythia,Self-supervised 3D,mid_rsa_02_05,mobidb,238,154,0.5795077528901934
+pythia,Pythia,Self-supervised 3D,mid_rsa_02_05,zero_burial,238,154,0.6569847986288099
+pythia,Pythia,Self-supervised 3D,surface_rsa_ge_05,raw,238,154,0.4451297862161946
+pythia,Pythia,Self-supervised 3D,surface_rsa_ge_05,global_freq,238,154,0.4894418837034855
+pythia,Pythia,Self-supervised 3D,surface_rsa_ge_05,mobidb,238,154,0.5030179979660914
+pythia,Pythia,Self-supervised 3D,surface_rsa_ge_05,zero_burial,238,154,0.5792734923713295
+prosst_2048,ProSST-2048,Structure-tokenized pLM,core_rsa_lt_02,raw,238,154,0.6395686242264256
+prosst_2048,ProSST-2048,Structure-tokenized pLM,core_rsa_lt_02,global_freq,238,154,0.6554309575759357
+prosst_2048,ProSST-2048,Structure-tokenized pLM,core_rsa_lt_02,mobidb,238,154,0.6647559087233346
+prosst_2048,ProSST-2048,Structure-tokenized pLM,core_rsa_lt_02,zero_burial,238,154,0.6985956527411166
+prosst_2048,ProSST-2048,Structure-tokenized pLM,mid_rsa_02_05,raw,238,154,0.5302423220313094
+prosst_2048,ProSST-2048,Structure-tokenized pLM,mid_rsa_02_05,global_freq,238,154,0.5648704706432472
+prosst_2048,ProSST-2048,Structure-tokenized pLM,mid_rsa_02_05,mobidb,238,154,0.5676814631523319
+prosst_2048,ProSST-2048,Structure-tokenized pLM,mid_rsa_02_05,zero_burial,238,154,0.6240769233287863
+prosst_2048,ProSST-2048,Structure-tokenized pLM,surface_rsa_ge_05,raw,238,154,0.416751376455554
+prosst_2048,ProSST-2048,Structure-tokenized pLM,surface_rsa_ge_05,global_freq,238,154,0.45118339011994774
+prosst_2048,ProSST-2048,Structure-tokenized pLM,surface_rsa_ge_05,mobidb,238,154,0.42512111058773844
+prosst_2048,ProSST-2048,Structure-tokenized pLM,surface_rsa_ge_05,zero_burial,238,154,0.46685062967475444
+s3f,S3F,Multimodal seq+struct,core_rsa_lt_02,raw,238,154,0.5585005850782333
+s3f,S3F,Multimodal seq+struct,core_rsa_lt_02,global_freq,238,154,0.575771142917083
+s3f,S3F,Multimodal seq+struct,core_rsa_lt_02,mobidb,238,154,0.592193781722586
+s3f,S3F,Multimodal seq+struct,core_rsa_lt_02,zero_burial,238,154,0.6475247684171432
+s3f,S3F,Multimodal seq+struct,mid_rsa_02_05,raw,238,154,0.46647884474972695
+s3f,S3F,Multimodal seq+struct,mid_rsa_02_05,global_freq,238,154,0.49796057368352137
+s3f,S3F,Multimodal seq+struct,mid_rsa_02_05,mobidb,238,154,0.5177613835736253
+s3f,S3F,Multimodal seq+struct,mid_rsa_02_05,zero_burial,238,154,0.5824677010346629
+s3f,S3F,Multimodal seq+struct,surface_rsa_ge_05,raw,238,154,0.3770771694289842
+s3f,S3F,Multimodal seq+struct,surface_rsa_ge_05,global_freq,238,154,0.40625351281085437
+s3f,S3F,Multimodal seq+struct,surface_rsa_ge_05,mobidb,238,154,0.41044493443965585
+s3f,S3F,Multimodal seq+struct,surface_rsa_ge_05,zero_burial,238,154,0.4576826055124894

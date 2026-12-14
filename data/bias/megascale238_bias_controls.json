@@ -1,0 +1,98 @@
+{
+  "models_8": [
+    "ESM-2 (650M)",
+    "GEMME",
+    "StructureDCA",
+    "ESM-IF1",
+    "ProteinMPNN",
+    "Pythia",
+    "ProSST-2048",
+    "S3F"
+  ],
+  "exp_y_whole_vs_neg_lnP0": -0.7837525904369056,
+  "exp_y_within_site_vs_neg_lnP0": -0.7843026625618685,
+  "whole_protein_pure_pred_pairwise": {
+    "min": 0.5777867600063673,
+    "median": 0.8221861474831925,
+    "max": 0.9807863008114787
+  },
+  "whole_protein_residual_pairwise": {
+    "min": 0.7837508538576571,
+    "median": 0.8909796902032341,
+    "max": 0.9849611064364944
+  },
+  "within_site_pure_pred_pairwise": {
+    "min": 0.6179915081847577,
+    "median": 0.830050547329783,
+    "max": 0.9820614510402527
+  },
+  "within_site_residual_pairwise": {
+    "min": 0.77735723980563,
+    "median": 0.8933522450639579,
+    "max": 0.9852393902719235
+  },
+  "within_site_per_model": {
+    "ESM-2 (650M)": {
+      "r_pure_vs_neg_lnP0": 0.5238995260396226,
+      "r_res_raw_vs_neg_lnP0": 0.9564709494639407,
+      "rms_raw": 0.4190494749431899,
+      "rms_zb": 0.11543836835406972,
+      "rms_red_pct": 72.45232955614142
+    },
+    "GEMME": {
+      "r_pure_vs_neg_lnP0": 0.16498774277163492,
+      "r_res_raw_vs_neg_lnP0": 0.8950806964439822,
+      "rms_raw": 0.3145753413627048,
+      "rms_zb": 0.20679788596215395,
+      "rms_red_pct": 34.26125357876785
+    },
+    "StructureDCA": {
+      "r_pure_vs_neg_lnP0": 0.5699198301042852,
+      "r_res_raw_vs_neg_lnP0": 0.9580202375577661,
+      "rms_raw": 0.37839463891545416,
+      "rms_zb": 0.12365887951932286,
+      "rms_red_pct": 67.32012909227491
+    },
+    "ESM-IF1": {
+      "r_pure_vs_neg_lnP0": 0.13197932536084622,
+      "r_res_raw_vs_neg_lnP0": 0.8220721994771084,
+      "rms_raw": 0.35077483568363566,
+      "rms_zb": 0.20676405329658185,
+      "rms_red_pct": 41.05504948962113
+    },
+    "ProteinMPNN": {
+      "r_pure_vs_neg_lnP0": 0.5375697454382039,
+      "r_res_raw_vs_neg_lnP0": 0.9346242206475392,
+      "rms_raw": 0.4041050910774236,
+      "rms_zb": 0.15930643251158716,
+      "rms_red_pct": 60.57796943689947
+    },
+    "Pythia": {
+      "r_pure_vs_neg_lnP0": 0.22857610277701965,
+      "r_res_raw_vs_neg_lnP0": 0.860494353024506,
+      "rms_raw": 0.37513459277851074,
+      "rms_zb": 0.1821548258501607,
+      "rms_red_pct": 51.44280763312338
+    },
+    "ProSST-2048": {
+      "r_pure_vs_neg_lnP0": -0.07959021703064804,
+      "r_res_raw_vs_neg_lnP0": 0.9095002674147366,
+      "rms_raw": 0.24149695094201912,
+      "rms_zb": 0.09065316894861125,
+      "rms_red_pct": 62.461981985695495
+    },
+    "S3F": {
+      "r_pure_vs_neg_lnP0": 0.1294214072844489,
+      "r_res_raw_vs_neg_lnP0": 0.8843241833590884,
+      "rms_raw": 0.31930518838283356,
+      "rms_zb": 0.13365408834037043,
+      "rms_red_pct": 58.14221215217938
+    }
+  },
+  "aggregation": "Equal domains per amino acid after within-domain z-scoring; site controls center z-scores at each site first.",
+  "single_mutants": 240290,
+  "domains": 238,
+  "clusters": 154,
+  "bootstrap": "4000 paired cluster draws; NumPy default_rng(42); percentile 95% intervals on RMS",
+  "score_s3f": "fusion_only_destab"
+}

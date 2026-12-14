@@ -1,0 +1,17 @@
+{
+  "cath_v4_3_s40": {
+    "n_domains_ca": 32757,
+    "total_residues_ca": 5170775,
+    "n_domains_rsa": 32755,
+    "total_residues_rsa": 5080472,
+    "n_mmseqs30_clusters": 24391,
+    "wls_fit_range_n_soft": "[0.0, 6.0]",
+    "wls_bin_width": 0.25,
+    "wls_min_bin_count": 500,
+    "fit_residue_percentage": 39.8,
+    "five_fold_cluster_cv_mean_pair_r": 0.9990585225786269,
+    "five_fold_cluster_cv_min_pair_r": 0.9981595733129457,
+    "five_fold_cluster_cv_min_vs_full_r": 0.9994480835304265,
+    "split_half_r": 0.999738878769189
+  }
+}

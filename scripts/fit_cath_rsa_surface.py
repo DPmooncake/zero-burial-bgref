@@ -2,16 +2,16 @@
 
 Supports two modes:
 1. Fast exact verification from the bundled CATH v4.3 full-atom RSA histogram
-   (26,203 training domains; 4,120,765 standard residues):
+   (32,755 CATH v4.3 S40 domains; 5,080,472 standard residues):
        python scripts/fit_cath_rsa_surface.py \
-           --from-bins data/00_reference_distributions/cath_train_rsa_bins.csv \
-           --verify data/00_reference_distributions/cath_rsa_reference_20aa.csv
+           --from-bins data/reference/cath_rsa_bins.csv \
+           --verify data/reference/cath_rsa_reference_20aa.csv
 
 2. From-scratch Shrake-Rupley SASA/RSA computation over CATH PDB files
    (requires Biopython):
        python scripts/fit_cath_rsa_surface.py \
            --pdb-dir /path/to/cath_s40_pdbs \
-           --split-file splits/cath_s40_train_ids.txt \
+           --split-file splits/cath_s40_all_ids.txt \
            --output cath_rsa_recomputed.csv
 """
 
@@ -58,7 +58,7 @@ RSA_THRESHOLDS: Tuple[Tuple[str, float], ...] = (
 
 
 def load_rsa_histogram(bins_csv: Path) -> Tuple[np.ndarray, np.ndarray]:
-    """Load 20 x n_bins count matrix and bin lower bounds from cath_train_rsa_bins.csv."""
+    """Load 20 x n_bins count matrix and bin lower bounds from cath_all_rsa_bins.csv."""
     df = pd.read_csv(bins_csv)
     n_bins = int(df["bin_idx"].max()) + 1
     hist = np.zeros((20, n_bins), dtype=np.float64)

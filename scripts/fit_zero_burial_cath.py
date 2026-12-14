@@ -3,13 +3,13 @@
 Supports two modes:
 1. Fast exact verification from the bundled CATH empirical burial histogram:
        python scripts/fit_zero_burial_cath.py \
-           --from-bins data/00_reference_distributions/cath_empirical_burial_bins.csv \
+           --from-bins data/reference/cath_burial_bins.csv \
            --verify bgref/zero_burial_20aa.csv
 
 2. From-scratch estimation directly over a directory of CATH domain PDB structures:
        python scripts/fit_zero_burial_cath.py \
            --pdb-dir /path/to/cath_s40_pdbs \
-           --split-file splits/cath_s40_train_ids.txt \
+           --split-file splits/cath_s40_all_ids.txt \
            --output zero_burial_fitted.csv
 """
 
@@ -29,11 +29,12 @@ THREE_TO_ONE: Dict[str, str] = {
     "GLY": "G", "HIS": "H", "ILE": "I", "LYS": "K", "LEU": "L",
     "MET": "M", "ASN": "N", "PRO": "P", "GLN": "Q", "ARG": "R",
     "SER": "S", "THR": "T", "VAL": "V", "TRP": "W", "TYR": "Y",
+    "MSE": "M",
 }
 
 
 def parse_pdb_ca(pdb_path: Path) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Extract (aa_idx, ca_xyz, res_idx, chain_id) for standard residues with finite CA atoms."""
+    """Extract (aa_idx, ca_xyz, res_idx, chain_id) for standard residues (and HETATM MSE -> M) with finite CA atoms."""
     seen = set()
     aa_list: List[int] = []
     coords: List[List[float]] = []
@@ -44,7 +45,9 @@ def parse_pdb_ca(pdb_path: Path) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np
         for line in fh:
             if line.startswith("ENDMDL") and aa_list:
                 break
-            if not line.startswith("ATOM  "):
+            is_atom = line.startswith("ATOM  ")
+            is_hetatm = line.startswith("HETATM")
+            if not (is_atom or is_hetatm):
                 continue
             if line[12:16].strip() != "CA":
                 continue
@@ -52,6 +55,8 @@ def parse_pdb_ca(pdb_path: Path) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np
             if altloc not in ("", "A", "1"):
                 continue
             resname = line[17:20].strip().upper()
+            if is_hetatm and resname != "MSE":
+                continue
             aa = THREE_TO_ONE.get(resname)
             if aa is None:
                 continue
