@@ -1,0 +1,5 @@
+split,model_key,n,spearman
+single_ddg,spurs,3828,0.6031380317172375
+multi_ddg,spurs_multi,834,0.3111034219065931
+single_dtm,spurs,2937,0.5688994398727356
+multi_dtm,spurs_multi,570,0.45959382750766165

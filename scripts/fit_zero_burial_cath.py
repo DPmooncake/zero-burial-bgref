@@ -1,12 +1,13 @@
 """Reproduce the label-free CATH v4.3 zero-burial statistical reference P0(a).
 
-Supports two modes:
+Input modes:
 1. Fast exact verification from the bundled CATH empirical burial histogram:
        python scripts/fit_zero_burial_cath.py \
            --from-bins data/reference/cath_burial_bins.csv \
            --verify bgref/zero_burial_20aa.csv
 
-2. From-scratch estimation directly over a directory of CATH domain PDB structures:
+2. Re-bin a preprocessed single-chain graph export with --coordinate-cache (see README).
+3. From-scratch estimation directly over a directory of CATH domain PDB structures:
        python scripts/fit_zero_burial_cath.py \
            --pdb-dir /path/to/cath_s40_pdbs \
            --split-file splits/cath_s40_all_ids.txt \
@@ -67,7 +68,7 @@ def parse_pdb_ca(pdb_path: Path) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np
             if key in seen:
                 continue
             try:
-                resseq = int(resseq_str)
+                int(resseq_str)  # validate the author residue identifier
                 x = float(line[30:38])
                 y = float(line[38:46])
                 z = float(line[46:54])
@@ -78,7 +79,7 @@ def parse_pdb_ca(pdb_path: Path) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np
             seen.add(key)
             aa_list.append(AA_TO_IDX[aa])
             coords.append([x, y, z])
-            ridx_list.append(resseq)
+            ridx_list.append(len(ridx_list))  # contiguous domain order, independent of PDB numbering
             chain_list.append(chain)
 
     if not aa_list:
@@ -186,6 +187,8 @@ def build_histogram_from_pdb_dir(
     """Scan PDB structures and accumulate the 20 x n_bins empirical burial histogram."""
     if split_file is not None:
         ids = [ln.strip() for ln in split_file.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        if len(set(ids)) != len(ids):
+            raise ValueError("Duplicate split identifiers")
         pdb_paths = []
         missing_ids = []
         for uid in ids:
@@ -194,14 +197,20 @@ def build_histogram_from_pdb_dir(
                 if cand.is_file():
                     found_path = cand
                     break
+            if found_path is None and uid in ("1vwxG01", "1vwxH02"):
+                for suffix in ("", ".pdb", ".ent"):
+                    candidate = pdb_dir / (uid.lower() + suffix)
+                    if candidate.is_file():
+                        found_path = candidate
+                        break
             if found_path is not None:
                 pdb_paths.append(found_path)
             else:
                 missing_ids.append(uid)
         if missing_ids:
             sample = ", ".join(missing_ids[:5])
-            print(
-                f"WARNING: {len(missing_ids)}/{len(ids)} domain IDs from {split_file} were not found "
+            raise FileNotFoundError(
+                f"{len(missing_ids)}/{len(ids)} domain IDs from {split_file} were not found "
                 f"in {pdb_dir} (examples: {sample})."
             )
     else:
@@ -215,7 +224,7 @@ def build_histogram_from_pdb_dir(
     for idx, pdb_path in enumerate(pdb_paths, 1):
         aa_idx, ca_xyz, res_idx, chain_id = parse_pdb_ca(pdb_path)
         if len(aa_idx) == 0:
-            continue
+            raise ValueError(f"No usable CA atoms: {pdb_path}")
         n_soft = compute_n_soft(ca_xyz, res_idx, chain_id, rc=rc, tau=tau)
         b_idx = np.clip((n_soft / bin_width).astype(np.int64), 0, n_bins - 1)
         np.add.at(hist, (aa_idx, b_idx), 1.0)
@@ -225,22 +234,61 @@ def build_histogram_from_pdb_dir(
     return hist, n_used
 
 
+def histogram_from_cache(path: Path) -> np.ndarray:
+    """Re-bin a single-chain CATH graph export using the original float32 operations."""
+    import torch
+
+    torch.set_num_threads(1)
+    with np.load(path, allow_pickle=False) as archive:
+        data, lengths = archive["data"], archive["lengths"]
+    if (lengths.ndim != 1 or lengths.dtype.kind not in "iu" or np.any(lengths <= 0)
+            or data.shape != (int(lengths.sum()), 7) or not np.isfinite(data).all()):
+        raise ValueError("Invalid coordinate cache")
+    hist = np.zeros((20, 41), dtype=np.int64)
+    for domain in np.split(data, np.cumsum(lengths)[:-1]):
+        aa = domain[:, 6].astype(np.int64)
+        if (not np.array_equal(aa, domain[:, 6]) or aa.min() < 0 or aa.max() >= 20
+                or not np.all(domain[:, 5] == domain[0, 5])
+                or not np.all(np.diff(domain[:, 3]) == 1)):
+            raise ValueError("Expected a contiguous single-chain domain with 20-AA indices")
+        xyz = torch.tensor(domain[:, :3], dtype=torch.float32)
+        pos = torch.arange(len(domain))
+        mask = (pos[:, None] - pos).abs() >= 3
+        weights = torch.sigmoid(8 - torch.cdist(xyz, xyz))
+        contacts = torch.where(mask, weights, 0).sum(1).numpy()
+        bins = np.minimum((contacts * 4).astype(np.int64), 40)
+        np.add.at(hist, (aa, bins), 1)
+    print(f"Read {len(lengths):,} domains and {len(data):,} residues.")
+    return hist
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fit the label-free CATH zero-burial reference P0(a).")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--from-bins", type=Path, help="Precomputed empirical burial histogram CSV.")
+    group.add_argument("--coordinate-cache", type=Path, help="Single-chain NPZ graph export (requires torch).")
     group.add_argument("--pdb-dir", type=Path, help="Directory of CATH PDB structures.")
     parser.add_argument("--split-file", type=Path, default=None, help="Optional domain ID list for --pdb-dir.")
     parser.add_argument("--output", "-o", type=Path, default=None, help="Optional output CSV path.")
     parser.add_argument("--verify", type=Path, default=None, help="Compare fitted values against reference CSV.")
     args = parser.parse_args()
+    if args.split_file is not None and args.pdb_dir is None:
+        parser.error("--split-file requires --pdb-dir")
 
     if args.from_bins is not None:
         hist = load_histogram_from_bins_csv(args.from_bins)
         print(f"Loaded empirical burial histogram from {args.from_bins} ({int(hist.sum()):,} residues).")
+    elif args.coordinate_cache is not None:
+        hist = histogram_from_cache(args.coordinate_cache)
     else:
         hist, n_used = build_histogram_from_pdb_dir(args.pdb_dir, split_file=args.split_file)
         print(f"Accumulated histogram over {n_used:,} structures ({int(hist.sum()):,} residues).")
+
+    if args.verify is not None:
+        published = Path(__file__).resolve().parents[1] / "data" / "reference"
+        expected = load_histogram_from_bins_csv(published / "cath_burial_bins.csv")
+        if not np.array_equal(hist, expected):
+            raise ValueError(f"{np.count_nonzero(hist != expected)} histogram cells differ from the published counts")
 
     fitted = fit_wls_from_histogram(hist)
     if args.output is not None:
@@ -257,8 +305,9 @@ def main() -> None:
             f"Verification vs. {args.verify}: "
             f"max|dP0|={max_p0_err:.2e}, max|dlnP0|={max_ln_err:.2e}, max|dbeta|={max_beta_err:.2e}"
         )
-        assert max_p0_err < 1e-10 and max_ln_err < 1e-10 and max_beta_err < 1e-10, "Verification failed!"
-        print("PASS: Exact numerical reproduction of Table S2 zero-burial reference confirmed.")
+        if not max(max_p0_err, max_ln_err, max_beta_err) < 1e-10:
+            raise ValueError("Verification failed")
+        print("PASS: Exact numerical reproduction of Table S3 zero-burial reference confirmed.")
     else:
         print(fitted.sort_values("ln_p0_zero_burial", ascending=False).to_string(index=False))
 

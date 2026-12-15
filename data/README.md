@@ -1,6 +1,6 @@
 # Manuscript Benchmark and Reference Data
 
-This directory contains the curated summary tables and histograms supporting all main-text figures (Figures 1--6) and Supporting Information items (Figures S1--S4 and Tables S1--S7).
+These summary tables and histograms support Figures 1–6, Figures S1–S4 and Tables S3–S8. Tables S1 and S2 describe the models and datasets in the SI.
 
 ## `reference/`
 
@@ -9,10 +9,10 @@ This directory contains the curated summary tables and histograms supporting all
 | `cath_burial_bins.csv` | Empirical residue count histogram across non-local $\mathrm{C}_\alpha$ soft contact density bins ($32{,}757$ CATH v4.3 S40 domains; $5{,}170{,}775$ residues) | Fig. 1B, Methods 2.2 |
 | `cath_rsa_bins.csv` | Full-atom Shrake-Rupley RSA count histogram ($32{,}755$ CATH domains; $5{,}080{,}472$ residues) | Methods 2.2, Section S1.1 |
 | `cath_rsa_reference_20aa.csv` | Direct CATH surface amino acid reference distributions across RSA thresholds | Methods 2.2, Table S5 |
-| `cath_reference_metadata.json` | Domain/residue counts, 30% MMseqs2 cluster count, 5-fold cluster CV, and split-half correlations | Section S1.1 |
+| `cath_reference_metadata.json` | Domain/residue counts, 30% MMseqs2 cluster count, five-fold cluster resampling, and split-half correlations | Section S1.1 |
 | `reference_distributions_20aa.csv` | Six fixed 20-AA reference distributions, centered $-\ln P_0$, and Tsuboyama et al. 19-AA offsets (in natural-log units) | Table S3 |
 | `reference_pairwise_correlations.csv` | Pairwise 20-AA Pearson correlation matrix among the six fixed reference negative log-frequencies | Fig. 4A |
-| `oat_geometric_sensitivity.csv` | One-at-a-time geometric parameter sensitivity across 24 settings on MegaScale 238, FireProt (HF), and ThermoMutDB 2.0 (HF) | Table S6 |
+| `oat_geometric_sensitivity.csv` | One-at-a-time geometric parameter sensitivity across 24 rows (the default recurs in each parameter block, and zero smoothness uses integer bins) on MegaScale 238, FireProt (HF), and ThermoMutDB 2.0 (HF) | Table S6 |
 
 ## `bias/`
 
@@ -31,21 +31,23 @@ This directory contains the curated summary tables and histograms supporting all
 | `megascale238_cluster_summary.csv` | Cluster-weighted Spearman $\rho$ and Pearson $r$ for All, Single-point, and Multi-point MegaScale 238 variants | Fig. 2A, 2B |
 | `megascale238_cluster_deltas.csv` | Cluster-level mean $\Delta\rho$ across eight core models (154 All/Single clusters; 104 Multi clusters) | Fig. 2C |
 | `megascale238_burial_stratified.csv` | MegaScale 238 single-mutant Spearman $\rho$ across Core, Intermediate, and Surface RSA strata | Fig. S1A |
-| `multimetric_stability_summary.csv` | Complete Spearman $\rho$ (with 95% paired bootstrap CIs), Pearson $r$, AUROC, Hit@10% (%), and supervised Spearman baselines across all three stability benchmarks | Table S4 |
-| `within_protein_external.csv` | Within-protein ($n \ge 5$) Spearman $\rho$ on FireProt (HF) (56 chains) and ThermoMutDB 2.0 (HF) (301 protein-split groups) | Results 3.2, Table S4 note |
+| `multimetric_stability_summary.csv` | Complete Spearman $\rho$ (with 95% paired bootstrap CIs), Pearson $r$, AUROC, Hit@10% (%), for eight models on three benchmarks, plus four supervised Spearman baselines on the two external benchmarks | Table S4 |
+| `spurs_tmdb2_splits.csv` | SPURS and SPURS-multi record counts and Spearman correlations by endpoint and mutation depth | Fig. 3A, Table S4 |
+| `fireprot_hf_scale_matched_24models.csv` | Pooled Spearman changes for each method and relative correction strength. `s3f` corresponds to `s3f_fusion` in Figure S2B. | Table S8 |
+| `fireprot_hf_scale_matched_summary.csv` | Group means and ranges at each strength and for per-method maxima | Table S8 |
 | `external_supervised_comparison.csv` | Eight core self-supervised models (Raw and calibrated) versus four MegaScale-supervised models on FireProt (HF) and ThermoMutDB 2.0 (HF) | Fig. 3A |
 | `stabilizing_screening_curves.csv` | Eight-model mean stabilizing mutation hit rates and SE across Top 5--30% candidate budgets | Fig. 3B |
 | `low_homology_lt30_cath.csv` | Performance on benchmark subsets sharing $<30\%$ global sequence identity with CATH v4.3 | Fig. S1B |
-| `fireprot_hf_24models.csv` | Extended FireProt (HF) evaluation across 16 self-supervised, 6 supervised, and 2 biophysical methods | Fig. S2B |
-| `reference_benchmarks_comparison.csv` | Eight-model mean Spearman $\rho$ across seven calibration methods on MegaScale 238, FireProt (HF), and ThermoMutDB 2.0 (HF) | Fig. 4B |
+| `fireprot_hf_24models.csv` | Extended FireProt (HF) evaluation across 16 self-supervised, 6 supervised, and 2 biophysical methods at native scale | Fig. S2B |
+| `reference_benchmarks_comparison.csv` | Eight-model mean Spearman $\rho$ for raw scores and six calibrations on MegaScale 238, FireProt (HF), and ThermoMutDB 2.0 (HF) | Fig. 4B |
 | `reference_cross_model_gains.csv` | Per-model Spearman gains ($\Delta\rho$ over Raw) on MegaScale 238 across alternative references | Fig. 4C |
-| `megascale238_weight_optimization.csv` | Fixed $\alpha = 1$ versus post hoc optimized $\alpha^* \in [0, 3.5]$ across seven fixed references on MegaScale 238 | Table S5 |
+| `megascale238_weight_optimization.csv` | Fixed $\alpha = 1$ versus post hoc optimized $\alpha^* \in [0, 3.5]$ (step 0.1) across seven fixed references on MegaScale 238 | Table S5 |
 
 ## `phenotypes/`
 
 | File | Description | Manuscript Link |
 | :--- | :--- | :--- |
-| `proteingym217_summary.csv` | Official ProteinGym 217 Spearman $\rho$ across five functional phenotypes and mutation depths D1--D5+ | Fig. 5A, Table S7 |
+| `proteingym217_summary.csv` | Eight-model ProteinGym 217 Spearman $\rho$ across five functional phenotypes and mutation depths D1--D5+ | Fig. 5A, Table S7 |
 | `proteingym217_rsa_stratified.csv` | Single-mutant ProteinGym $\Delta\rho$ stratified by mutated-site RSA (Core, Intermediate, Surface) | Fig. 5B |
 | `proteingym217_exp_pref_corr.csv` | Pearson correlations between experimental 20-AA preferences and $-\ln P_0$ by phenotype and RSA stratum | Fig. 5C |
 | `proteingym217_exp_pref_20aa.csv` | Site-centered experimental 20-AA preferences across phenotypes and RSA strata | Fig. 5D |

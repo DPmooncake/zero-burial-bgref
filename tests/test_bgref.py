@@ -175,6 +175,35 @@ class TestBgrefCore(unittest.TestCase):
         )
         self.assertIn("PASS", res_rsa.stdout)
 
+    def test_nonfinite_scores(self):
+        with self.assertRaises(ValueError):
+            apply_zero_burial(np.nan, "A1C")
+        with self.assertRaises(ValueError):
+            apply_zero_burial([0.1], ["A1C"], alpha=np.inf)
+
+    def test_reject_stale_spurs_result(self):
+        from scripts.verify_paper_results import check_stability
+        summary = pd.read_csv(REPO_ROOT / "data/stability/multimetric_stability_summary.csv")
+        mask = (summary.model == "SPURS") & (summary.benchmark == "ThermoMutDB2_HF")
+        summary.loc[mask, "spearman_raw"] = 0.5608532835234288
+        with self.assertRaises(AssertionError):
+            check_stability(summary)
+
+    def test_s8_reject_incomplete_or_duplicate_grid(self):
+        from scripts.summarize_scale_matched import summarize
+        sweep = pd.read_csv(REPO_ROOT / "data/stability/fireprot_hf_scale_matched_24models.csv")
+        for broken in (sweep.iloc[1:], pd.concat([sweep, sweep.iloc[:1]])):
+            with self.assertRaises(ValueError):
+                summarize(broken)
+
+    def test_missing_domain_is_reported(self):
+        from scripts.fit_zero_burial_cath import build_histogram_from_pdb_dir
+        with tempfile.TemporaryDirectory() as tmp:
+            split = Path(tmp) / "ids.txt"
+            split.write_text("missing_id")
+            with self.assertRaisesRegex(FileNotFoundError, "missing_id"):
+                build_histogram_from_pdb_dir(Path(tmp), split_file=split)
+
     def test_verify_paper_results_script(self) -> None:
         res = subprocess.run(
             [sys.executable, str(REPO_ROOT / "scripts" / "verify_paper_results.py")],
@@ -183,7 +212,7 @@ class TestBgrefCore(unittest.TestCase):
             text=True,
             check=True,
         )
-        self.assertIn("ALL PAPER RESULTS VERIFIED SUCCESSFULLY", res.stdout)
+        self.assertIn("ALL SELECTED SUMMARY CHECKS PASSED", res.stdout)
 
 
 if __name__ == "__main__":

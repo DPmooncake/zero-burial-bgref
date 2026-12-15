@@ -17,4 +17,4 @@ __all__ = [
     "load_reference",
     "parse_mutation_string",
 ]
-__version__ = "1.0.0"
+__version__ = "2.0.0"

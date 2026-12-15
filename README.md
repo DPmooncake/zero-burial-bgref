@@ -7,11 +7,13 @@ Official code, statistical reference parameters, and benchmark summary data for:
 > **Zero-Burial Background Calibration for Protein Stability Prediction Across Modeling Paradigms**  
 > Yijie Ren, Zhenya Chen\*, and Yi-Xin Huo\* (*bioRxiv*, 2026; doi: [10.64898/2026.12.01.770148](https://www.biorxiv.org/content/10.64898/2026.12.01.770148v1))
 
+Figure and table numbers below follow the revised manuscript and its Supporting Information (SI). The DOI above links to the preprint.
+
 Self-supervised protein models across sequence, evolutionary, Potts, inverse-folding, local graph, and multimodal paradigms share a similar 20-amino-acid compositional bias when predicting folding stability ($\Delta\Delta G$ or $\Delta T_{\mathrm{m}}$). Extrapolating residue log-frequencies in folded CATH v4.3 S40 domains (32,757 domains; 5,170,775 residues) along non-local $\mathrm{C}_\alpha$ soft contact density to the zero-burial limit yields a fixed, label-free statistical reference $P_0(a)$:
 
 $$s_{\mathrm{cal}}(\mathrm{wt}\to\mathrm{mt}) = s_{\mathrm{raw}}(\mathrm{wt}\to\mathrm{mt}) - \alpha \sum_{m \in \mathcal{M}} \bigl[\ln P_0(\mathrm{mt}_m) - \ln P_0(\mathrm{wt}_m)\bigr]$$
 
-Applying this fixed reference at unit weight ($\alpha = 1.0$) without parameter tuning reduces shared amino acid compositional bias and improves stability ranking and stabilizing-variant prioritization across MegaScale 238, FireProt (HF), ThermoMutDB 2.0 (HF), and ProteinGym Stability, outperforming alternative label-free references.
+At unit weight, calibration improved mean stability ranking and screening hit rates across eight self-supervised models on MegaScale 238, FireProt (HF), and ThermoMutDB 2.0 (HF). All 30 models in the ProteinGym Stability comparison improved in rank correlation.
 
 ---
 
@@ -89,7 +91,7 @@ python scripts/fit_cath_rsa_surface.py \
   --verify data/reference/cath_rsa_reference_20aa.csv
 ```
 
-To re-extract contact-density or full-atom RSA histograms from downloaded CATH v4.3 S40 PDB files:
+The bundled histograms are the reproducible starting point. The optional commands below estimate new histograms from CATH v4.3 S40 PDB files. Residue selection, alternate conformers and floating-point precision can change bin counts. Add `--verify` with the corresponding reference path above to require agreement with every published count and fitted value. Missing split files or domain IDs cause an error.
 
 ```bash
 python scripts/fit_zero_burial_cath.py \
@@ -103,11 +105,21 @@ python scripts/fit_cath_rsa_surface.py \
   --output cath_rsa_recomputed.csv
 ```
 
-### 3. Verify Manuscript Figures and Supplementary Tables (Figures 1--6, S1--S4; Tables S3--S7)
+For an existing single-chain coordinate cache, use `python scripts/fit_zero_burial_cath.py --coordinate-cache graph.npz --verify bgref/zero_burial_20aa.csv` with PyTorch (tested with CPU float32, 2.3.1). The external NPZ contains integer `lengths` per domain and a numeric `data` matrix with seven columns per residue (Cα x, y, z in Å, contiguous position, author residue number, chain index, and zero-based amino acid index in `ACDEFGHIKLMNPQRSTVWY` order). The cache is not distributed.
+
+### 3. Check selected results in Figures 1–6, Figures S1–S4 and Tables S3–S8
+
+These checks compare the published summaries and recompute statistics available from the bundled data. They do not run upstream inference, repeat homology searches or regenerate bootstrap samples.
 
 ```bash
 python scripts/verify_paper_results.py
+python scripts/summarize_scale_matched.py --output tableS8_rebuilt.csv
 ```
+
+- **Figure 3A and Table S4.** FireProt (HF) uses SPURS for single substitutions. ThermoMutDB 2.0 (HF) uses SPURS for single substitutions and SPURS-multi for multiple substitutions. Compute Spearman correlations separately by mutation depth (single or multiple) and endpoint, then weight the four correlations by record count.
+- **Figure 3B.** MegaScale Hit@10% uses a pooled ranking of variants within each model. The curve averages the eight model-specific hit rates.
+- **Figure S2B and Table S8.** Figure S2B applies unit weight to native scores as a diagnostic. Table S8 uses destabilization-oriented scores $s$ and $B=\ln[P_0(\mathrm{mt})/P_0(\mathrm{wt})]$. Each method receives $s+\lambda\,\sigma(s)B/\sigma(B)$ across 2,578 FireProt (HF) variants. The sweep uses 41 strengths from 0 to 1 in steps of 0.025. The final statistic averages each method’s own maximum gain within its group.
+- **Extended FireProt models.** SaProt (650M) uses Foldseek 3Di tokens without pLDDT masking on experimental structures. ESM3-open uses `biohub/esm3-sm-open-v1` (1.4B).
 
 ---
 
@@ -121,8 +133,8 @@ python scripts/verify_paper_results.py
 | **ESM-IF1** | Inverse folding | `esm_if1_gvp4_t16_142M_UR50` ([facebookresearch/esm](https://github.com/facebookresearch/esm)) | Autoregressive full-sequence $\Delta\ln P$ (multiply length-averaged output by $L$) |
 | **ProteinMPNN** | Inverse folding | `v_48_020.pt` ([dauparas/ProteinMPNN](https://github.com/dauparas/ProteinMPNN)) | Full-sequence $\Delta\ln P$ averaged over 8 decoding orders (multiply length-averaged output by $L$) |
 | **Pythia** | Local graph model | `pythia-c.pt` + `pythia-p.pt` ([Wublab/Pythia](https://github.com/Wublab/Pythia)) | Equal-weight masked-marginal $\Delta\ln P$ |
-| **ProSST-2048** | Multimodal model | `AE.pt` + `2048.joblib` ([ai4protein/ProSST](https://github.com/ai4protein/ProSST)) | Structure-tokenized masked-marginal $\Delta\ln P$ |
-| **S3F** | Multimodal model | `s3f.pth` ([DeepGraphLearning/S3F](https://github.com/DeepGraphLearning/S3F)) | Fusion-only $\Delta\ln P$ (stability benchmarks); official $\mathrm{pLDDT}\ge 70$ fallback on ProteinGym |
+| **ProSST-2048** | Multimodal model | `AI4Protein/ProSST-2048` + `AE.pt` + `2048.joblib` ([ai4protein/ProSST](https://github.com/ai4protein/ProSST)) | Structure-tokenized masked-marginal $\Delta\ln P$ |
+| **S3F** | Multimodal model | `s3f.pth` ([DeepGraphLearning/S3F](https://github.com/DeepGraphLearning/S3F)) | Fusion-only $\Delta\ln P$ (stability benchmarks); ESM-2 fallback at sites with pLDDT below 70 on ProteinGym |
 
 > **Important scale and baseline notes**: Official inverse-folding scripts (notably ProteinMPNN and ESM-IF1 `score_log_likelihoods.py`) report **length-averaged** log-likelihoods (`score / L`) by default. Multiply by sequence length $L$ before applying `bgref` at fixed $\alpha = 1.0$ so scores are on the unaveraged natural log-probability scale ($\Delta\ln P$). Disable post-hoc RSA reweighting for StructureDCA when evaluating native Potts scores. For the Dutton et al. (2024) single-residue ($L=1$) ESM-IF1 reference (`P_ESMIF1_L1` in `data/reference/reference_distributions_20aa.csv`), values follow their published initiator-methionine-adjusted vector (`coeff_esmif.csv`).
 
@@ -136,17 +148,18 @@ zero-burial-bgref/
 ├── data/
 │   ├── reference/             # CATH v4.3 histograms, reference distributions (Table S3), OAT sensitivity (Table S6)
 │   ├── bias/                  # MegaScale 238 20-AA residuals, RMS bootstrap, and alpha sweep (Fig. 1, Fig. S3)
-│   ├── stability/             # MegaScale 238, FireProt (HF), ThermoMutDB 2.0 (HF) results (Figs. 2-4, S1, S2B; Tables S4-S5)
+│   ├── stability/             # MegaScale 238, FireProt (HF), ThermoMutDB 2.0 (HF) results (Figs. 2-4, S1, S2B; Tables S4-S5, S8)
 │   ├── phenotypes/            # ProteinGym 217 phenotype, depth, RSA, and binding analyses (Figs. 5, S2A, S4; Table S7)
 │   ├── supervised/            # Supervised vs. pretrained 20-AA score shifts on 411 HF chains (Fig. 6)
 │   └── README.md              # File-by-file mapping to manuscript figures and tables
 ├── scripts/
 │   ├── fit_zero_burial_cath.py
 │   ├── fit_cath_rsa_surface.py
+│   ├── summarize_scale_matched.py
 │   └── verify_paper_results.py
 ├── splits/
 │   ├── cath_s40_all_ids.txt   # 32,757 CATH v4.3 S40 domain IDs
-│   └── tmdb2_hf411_chains.csv # 411 homology-free ThermoMutDB 2.0 chains (8,169 records)
+│   └── tmdb2_hf411_chains.csv # 411 homology-filtered ThermoMutDB 2.0 chains (8,169 records)
 └── tests/
     └── test_bgref.py
 ```
@@ -162,7 +175,7 @@ Raw protein structures and experimental benchmarks are publicly available from t
 - **CATH v4.3 (S40)**: https://www.cathdb.info/
 - **MegaScale**: Tsuboyama et al., *Nature* 2023 (Zenodo `7992926`; MegaScale 238 curated by Tsishyn et al., Zenodo `18955525`)
 - **FireProt (HF)**: Stourac et al., *Nucleic Acids Research* 2021; homology-free split from Dieckhaus et al., *PNAS* 2024
-- **ThermoMutDB 2.0**: Rodrigues et al., *Nucleic Acids Research* 2026 (411 homology-free chains listed in `splits/tmdb2_hf411_chains.csv`)
+- **ThermoMutDB 2.0**: Rodrigues et al., *Nucleic Acids Research* 2026 (411 homology-filtered chains listed in `splits/tmdb2_hf411_chains.csv`)
 - **ProteinGym 217**: Notin et al., *NeurIPS* 2023 (https://proteingym.org/)
 - **MobiDB disorder reference**: Piovesan et al., *Nucleic Acids Research* 2021; Frellsen et al., *NeurIPS* 2025
 

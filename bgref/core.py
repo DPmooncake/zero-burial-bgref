@@ -63,6 +63,8 @@ def load_reference(
     missing = AA20_SET - set(out.keys())
     if missing:
         raise ValueError(f"Reference file {csv_path} is missing amino acids: {sorted(missing)}")
+    if len(df) != 20 or not np.isfinite(list(out.values())).all():
+        raise ValueError("A reference must contain one finite log probability per standard amino acid.")
     return out
 
 
@@ -136,6 +138,8 @@ def apply_zero_burial(
     if convention not in ("fitness", "ddg_destab"):
         raise ValueError("convention must be 'fitness' or 'ddg_destab'.")
 
+    if not np.isfinite(float(alpha)) or not np.isfinite(np.asarray(scores, dtype=np.float64)).all():
+        raise ValueError("Scores and alpha must be finite.")
     sign = -1.0 if convention == "fitness" else +1.0
     delta_b = compute_background_offset(mutations, reference=reference, sep=sep)
 

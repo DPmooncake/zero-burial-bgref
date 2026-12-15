@@ -95,6 +95,8 @@ def build_rsa_histogram_from_pdb_dir(
 
     if split_file is not None:
         ids = [ln.strip() for ln in split_file.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        if len(set(ids)) != len(ids):
+            raise ValueError("Duplicate split identifiers")
         pdb_paths = []
         missing_ids = []
         for uid in ids:
@@ -103,14 +105,20 @@ def build_rsa_histogram_from_pdb_dir(
                 if cand.is_file():
                     found_path = cand
                     break
+            if found_path is None and uid in ("1vwxG01", "1vwxH02"):
+                for suffix in ("", ".pdb", ".ent"):
+                    candidate = pdb_dir / (uid.lower() + suffix)
+                    if candidate.is_file():
+                        found_path = candidate
+                        break
             if found_path is not None:
                 pdb_paths.append(found_path)
             else:
                 missing_ids.append(uid)
         if missing_ids:
             sample = ", ".join(missing_ids[:5])
-            print(
-                f"WARNING: {len(missing_ids)}/{len(ids)} domain IDs from {split_file} were not found "
+            raise FileNotFoundError(
+                f"{len(missing_ids)}/{len(ids)} domain IDs from {split_file} were not found "
                 f"in {pdb_dir} (examples: {sample})."
             )
     else:
@@ -137,10 +145,11 @@ def build_rsa_histogram_from_pdb_dir(
                 if len(chain) == 0:
                     model.detach_child(chain.id)
             if len(model) == 0:
+                print(f"No standard residues: {pdb_path}")
                 continue
             sr.compute(model, level="R")
-        except Exception:
-            continue
+        except Exception as exc:
+            raise RuntimeError(f"Failed to compute RSA: {pdb_path}") from exc
         found = False
         for chain in model:
             for res in chain:
@@ -162,6 +171,8 @@ def build_rsa_histogram_from_pdb_dir(
                 found = True
         if found:
             n_used += 1
+        else:
+            print(f"No eligible full-atom residues: {pdb_path}")
         if idx % 2000 == 0:
             print(f"Processed {idx}/{len(pdb_paths)} structures...")
     return hist, rsa_lo, n_used
@@ -176,6 +187,8 @@ def main() -> None:
     parser.add_argument("--output", "-o", type=Path, default=None, help="Optional output CSV path.")
     parser.add_argument("--verify", type=Path, default=None, help="Verify against cath_rsa_reference_20aa.csv.")
     args = parser.parse_args()
+    if args.split_file is not None and args.pdb_dir is None:
+        parser.error("--split-file requires --pdb-dir")
 
     if args.from_bins is not None:
         hist, rsa_lo = load_rsa_histogram(args.from_bins)
@@ -183,6 +196,12 @@ def main() -> None:
     else:
         hist, rsa_lo, n_used = build_rsa_histogram_from_pdb_dir(args.pdb_dir, split_file=args.split_file)
         print(f"Computed full-atom RSA over {n_used:,} structures ({int(hist.sum()):,} residues).")
+
+    if args.verify is not None:
+        published = Path(__file__).resolve().parents[1] / "data" / "reference"
+        expected = load_rsa_histogram(published / "cath_rsa_bins.csv")[0]
+        if not np.array_equal(hist, expected):
+            raise ValueError(f"{np.count_nonzero(hist != expected)} histogram cells differ from the published counts")
 
     fitted = compute_surface_frequencies(hist, rsa_lo)
     if args.output is not None:
@@ -197,7 +216,8 @@ def main() -> None:
             max_errs[col] = float(np.max(np.abs(fitted[col] - ref[col])))
         summary = ", ".join(f"{k}={v:.2e}" for k, v in max_errs.items())
         print(f"Verification vs. {args.verify}: {summary}")
-        assert all(v < 1e-10 for v in max_errs.values()), f"Verification failed: {max_errs}"
+        if not all(v < 1e-10 for v in max_errs.values()):
+            raise ValueError(f"Verification failed: {max_errs}")
         print("PASS: Exact numerical reproduction of CATH surface RSA distributions confirmed.")
     else:
         print(fitted.to_string(index=False))
