@@ -9,7 +9,7 @@ These summary tables and histograms support Figures 1–6, Figures S1–S4 and T
 | `cath_burial_bins.csv` | Empirical residue count histogram across non-local $\mathrm{C}_\alpha$ soft contact density bins ($32{,}757$ CATH v4.3 S40 domains; $5{,}170{,}775$ residues) | Fig. 1B, Methods 2.2 |
 | `cath_rsa_bins.csv` | Full-atom Shrake-Rupley RSA count histogram ($32{,}755$ CATH domains; $5{,}080{,}472$ residues) | Methods 2.2, Section S1.1 |
 | `cath_rsa_reference_20aa.csv` | Direct CATH surface amino acid reference distributions across RSA thresholds | Methods 2.2, Table S5 |
-| `cath_reference_metadata.json` | Domain/residue counts, 30% MMseqs2 cluster count, five-fold cluster resampling, and split-half correlations | Section S1.1 |
+| `cath_reference_metadata.json` | CATH domain and residue counts, bin width, fitting range, minimum bin count, and fraction of residues used for fitting | Section S1.1 |
 | `reference_distributions_20aa.csv` | Six fixed 20-AA reference distributions, centered $-\ln P_0$, and Tsuboyama et al. 19-AA offsets (in natural-log units) | Table S3 |
 | `reference_pairwise_correlations.csv` | Pairwise 20-AA Pearson correlation matrix among the six fixed reference negative log-frequencies | Fig. 4A |
 | `oat_geometric_sensitivity.csv` | One-at-a-time geometric parameter sensitivity across 24 rows (the default recurs in each parameter block, and zero smoothness uses integer bins) on MegaScale 238, FireProt (HF), and ThermoMutDB 2.0 (HF) | Table S6 |

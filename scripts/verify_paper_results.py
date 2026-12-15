@@ -103,8 +103,6 @@ def main() -> None:
         raise ValueError("Check failed: meta['n_domains_ca'] == 32757 and meta['total_residues_ca'] == 5170775")
     if not (meta['n_domains_rsa'] == 32755 and meta['total_residues_rsa'] == 5080472):
         raise ValueError("Check failed: meta['n_domains_rsa'] == 32755 and meta['total_residues_rsa'] == 5080472")
-    if not (meta['n_mmseqs30_clusters'] == 24391):
-        raise ValueError("Check failed: meta['n_mmseqs30_clusters'] == 24391")
 
     s3 = pd.read_csv(DATA_DIR / "reference" / "reference_distributions_20aa.csv").set_index("aa")
     s3_no_c = s3.dropna(subset=["Tsuboyama_offset_neg_ln"])
