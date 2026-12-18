@@ -1,11 +1,11 @@
 # Zero-Burial Background Calibration (`bgref`)
 
-[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.12.01.770148-b31b1b.svg)](https://www.biorxiv.org/content/10.64898/2026.12.01.770148v1)
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.12.01.770148-b31b1b.svg)](https://doi.org/10.64898/2026.12.01.770148)
 
 Official code, statistical reference parameters, and benchmark summary data for:
 
 > **Zero-Burial Background Calibration for Protein Stability Prediction Across Modeling Paradigms**  
-> Yijie Ren, Zhenya Chen\*, and Yi-Xin Huo\* (*bioRxiv*, 2026; doi: [10.64898/2026.12.01.770148](https://www.biorxiv.org/content/10.64898/2026.12.01.770148v1))
+> Yijie Ren, Zhenya Chen\*, and Yi-Xin Huo\* (*bioRxiv*, 2026; doi: [10.64898/2026.12.01.770148](https://doi.org/10.64898/2026.12.01.770148))
 
 Figure and table numbers below follow the revised manuscript and its Supporting Information (SI). The DOI above links to the preprint.
 
@@ -190,7 +190,7 @@ Raw protein structures and experimental benchmarks are publicly available from t
   journal = {bioRxiv},
   year    = {2026},
   doi     = {10.64898/2026.12.01.770148},
-  url     = {https://www.biorxiv.org/content/10.64898/2026.12.01.770148v1}
+  url     = {https://doi.org/10.64898/2026.12.01.770148}
 }
 ```
 
