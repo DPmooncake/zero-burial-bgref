@@ -178,8 +178,11 @@ zero-burial-bgref/
 │   ├── summarize_scale_matched.py
 │   └── verify_paper_results.py
 ├── splits/
-│   ├── cath_s40_all_ids.txt   # 32,757 CATH v4.3 S40 domain IDs
-│   └── tmdb2_hf411_chains.csv # 411 homology-filtered ThermoMutDB 2.0 chains (8,169 records)
+│   ├── cath_s40_all_ids.txt       # 32,757 CATH v4.3 S40 domain IDs
+│   ├── megascale238_clusters.csv  # 238 MegaScale domains mapped to 154 CD-HIT 80% clusters
+│   ├── fireprot_hf_variants.csv   # 2,578 FireProt (HF) variant keys (no experimental labels)
+│   ├── tmdb2_hf411_chains.csv     # 411 homology-filtered ThermoMutDB 2.0 chains (8,169 records)
+│   └── tmdb2_hf411_variants.csv   # 8,169 ThermoMutDB 2.0 (HF) variant keys (no experimental labels)
 └── tests/
     └── test_bgref.py
 ```
