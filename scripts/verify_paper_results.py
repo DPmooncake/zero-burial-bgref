@@ -9,8 +9,10 @@ import numpy as np
 import pandas as pd
 
 if __package__:
+    from .reproduce_1o6x_screening import reproduce as reproduce_1o6x
     from .summarize_scale_matched import summarize
 else:
+    from reproduce_1o6x_screening import reproduce as reproduce_1o6x
     from summarize_scale_matched import summarize
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -33,11 +35,11 @@ def check_stability(s4):
     fig = pd.read_csv(data / "external_supervised_comparison.csv")
     ext = s4[s4.benchmark != "MegaScale_238"]
     if len(fig) != 24 or len(ext) != 24 or len(s4) != 32:
-        raise ValueError("Figure 3A / Table S4 model counts")
+        raise ValueError("External benchmark model counts")
     table = ext.set_index(["benchmark", "model"], verify_integrity=True).sort_index()
     panel = fig.set_index(["dataset", "model_label"], verify_integrity=True).sort_index()
     if list(table.index) != list(panel.index) or not np.array_equal(table.category, panel.category):
-        raise ValueError("Figure 3A / Table S4 model labels")
+        raise ValueError("External benchmark model labels")
     np.testing.assert_allclose(panel[["raw_spearman", "zero_burial_spearman", "gain"]],
                                table[["spearman_raw", "spearman_zb", "delta_spearman"]], atol=1e-7)
     names = ["SPURS", "ThermoMPNN", "ProteinDPO", "Stability Oracle"]
@@ -64,7 +66,7 @@ def check_stability(s4):
     curves["benchmark"] = curves.benchmark.replace({"MegaScale238": "MegaScale_238"})
     rates = curves.pivot(index=["benchmark", "top_frac"], columns="regime", values="mean_hit_rate")
     if len(rates) != 15 or not curves.n_models.eq(8).all() or not (rates.zero_burial > rates.raw).all():
-        raise ValueError("Figure 3B screening curves")
+        raise ValueError("Figure 6A screening curves")
     means = s4[s4.category == "Self-supervised"].groupby("benchmark").mean(numeric_only=True)
     np.testing.assert_allclose(100 * rates.xs(.1, level=1)[["raw", "zero_burial"]],
                                means[["hit10_pct_raw", "hit10_pct_zb"]], atol=1e-6)
@@ -76,7 +78,7 @@ def check_stability(s4):
     strata = rsa.groupby(["burial_bin", "regime"]).spearman.mean().unstack()
     np.testing.assert_allclose(strata[["raw", "zero_burial"]],
                                [[.546, .658], [.455, .588], [.364, .449]], atol=.00051)
-    print(f"Figure 3A / Table S4 SPURS = {rho:.6f} across {splits.n.sum()} records.")
+    print(f"Figure 2D SPURS = {rho:.6f} across {splits.n.sum()} records.")
 
 
 def check_s8(fp24):
@@ -94,6 +96,38 @@ def check_s8(fp24):
     best = actual[actual.statistic == "model_specific_maximum"]
     np.testing.assert_allclose(best.mean_delta_rho, [.084, .003, .006], atol=.00051)
     print("Table S8: all 126 summaries rebuilt from 24 methods x 41 strengths.")
+
+
+def check_1o6x():
+    composition, hits, selected, curves = reproduce_1o6x()
+    np.testing.assert_array_equal(hits.candidates, [50] * 6)
+    np.testing.assert_array_equal(hits.hits, [29, 37, 31, 45, 31, 41])
+    np.testing.assert_array_equal(hits.experimental_top50, [6, 13, 7, 18, 6, 13])
+
+    # Figure 6B pools three equal-sized lists per regime and one experimental list.
+    counts = composition.set_index("mutant_aa").loc[list("ARNDCQEGHILKMFPSTWYV")]
+    np.testing.assert_allclose(counts[["raw", "ZB", "experimental"]].to_numpy().T
+                               * np.array([1.5, 1.5, 0.5])[:, None], [
+        [14, 13, 3, 8, 0, 16, 20, 2, 2, 5, 14, 18, 4, 3, 4, 8, 6, 0, 2, 8],
+        [12, 9, 0, 1, 9, 27, 5, 1, 4, 7, 15, 7, 12, 8, 3, 1, 3, 12, 9, 5],
+        [2, 4, 0, 0, 6, 1, 0, 0, 1, 4, 6, 2, 4, 4, 0, 0, 0, 6, 6, 4],
+    ])
+    wc = selected[selected.mutation.str[-1].isin(["W", "C"])]
+    np.testing.assert_array_equal(wc.groupby("model").size().loc[["ESM-IF1", "ProteinMPNN", "Pythia"]],
+                                  [5, 10, 6])
+    if not (wc.regime.eq("ZB").all() and wc.stabilizing.all()):
+        raise ValueError("Unexpected W/C selections in Figure 6B")
+
+    # Figure 6C counts stabilizing variants at the strict zero threshold.
+    key = ["model", "regime"]
+    at_zero = curves.loc[curves.ddG < 0].groupby(key).cumulative_count.max()
+    np.testing.assert_array_equal(at_zero, hits.set_index(key).hits.sort_index())
+    mpnn = selected[selected.model == "ProteinMPNN"]
+    initial = mpnn.loc[mpnn.regime == "raw", "mutation"]
+    entered = mpnn[mpnn.regime.eq("ZB") & ~mpnn.mutation.isin(initial)]
+    if len(entered) != 30 or entered.stabilizing.sum() != 29:
+        raise ValueError("ProteinMPNN turnover differs from Section 3.6")
+    print("1O6X (1,356 single mutants, hits per 50: 29->37, 31->45, 31->41): PASS.")
 
 
 def main() -> None:
@@ -153,11 +187,11 @@ def main() -> None:
         f"mean RMS {rms_raw:.3f} -> {rms_zb:.3f} ({100.0 * (1.0 - rms_zb / rms_raw):.1f}% reduction)."
     )
 
-    print("\n=== 2. Stability Ranking, Screening & Supervised Baselines (Fig. 2, Fig. 3, Fig. S1, Table S4) ===")
+    print("\n=== 2. Stability Ranking, Screening & Supervised Baselines (Fig. 2, Fig. 6A, Fig. S1, Table S4) ===")
     s4 = pd.read_csv(DATA_DIR / "stability" / "multimetric_stability_summary.csv")
     check_stability(s4)
     expected_means = {
-        "MegaScale_238": (0.575, 0.666, 0.580, 0.666, 0.775, 0.809, 44.9, 50.0),
+        "MegaScale_238": (0.575, 0.666, 0.580, 0.666, 0.767, 0.811, 46.8, 52.4),
         "FireProt_HF": (0.438, 0.502, 0.441, 0.515, 0.672, 0.701, 49.1, 53.2),
         "ThermoMutDB2_HF": (0.369, 0.414, 0.309, 0.361, 0.662, 0.684, 56.9, 60.3),
     }
@@ -204,7 +238,7 @@ def main() -> None:
         raise ValueError("Check failed: (lt30['gain'] > 0).all()")
     print("MegaScale clusters (149/154 All, 154/154 Single, 97/104 Multi), and <30% CATH (24/24): PASS.")
 
-    print("\n=== 3. Alternative References & Geometric Sensitivity (Fig. 4, Table S5, Table S6) ===")
+    print("\n=== 3. Alternative References & Geometric Sensitivity (Fig. 3, Table S5, Table S6) ===")
     corr4a = pd.read_csv(DATA_DIR / "reference" / "reference_pairwise_correlations.csv", index_col=0)
     if not (np.isclose(corr4a.loc['Zero-burial', 'Surface (RSA>=0.5)'], 0.939, atol=0.001)):
         raise ValueError("Check failed: np.isclose(corr4a.loc['Zero-burial', 'Surface (RSA>=0.5)'], 0.939, atol=0.001)")
@@ -240,7 +274,7 @@ def main() -> None:
                                np.tile([.666099, .501967, .414311], (5, 1)), atol=1e-6)
     print(f"Alternative references (Zero-burial > Surface in 8/8 models, +{diff_sf.min():.3f} to +{diff_sf.max():.3f}) & 24 OAT settings: PASS.")
 
-    print("\n=== 4. ProteinGym Phenotype Dependence (Fig. 5, Fig. S2A, Fig. S4, Table S7) ===")
+    print("\n=== 4. ProteinGym Phenotype Dependence (Fig. 4, Fig. S2A, Fig. S4, Table S7) ===")
     pg = pd.read_csv(DATA_DIR / "phenotypes" / "proteingym217_summary.csv")
     pg_raw = pg[pg["regime"] == "Raw"]
     pg_zb = pg[pg["regime"] == "Zero-burial"]
@@ -271,17 +305,21 @@ def main() -> None:
         np.testing.assert_allclose(trade.set_index(ids).loc[pg.set_index(ids).index, col], pg[col], atol=.000051)
 
     pg_rsa = pd.read_csv(DATA_DIR / "phenotypes" / "proteingym217_rsa_stratified.csv")
-    dcol = [c for c in pg_rsa.columns if "delta" in c.lower()][0]
-    rsa_m = pg_rsa.groupby(["selection_type", "rsa_bin"])[dcol].mean()
-    k_surf = [k for k in pg_rsa["rsa_bin"].unique() if "surf" in k.lower()][0]
-    if not (np.isclose(rsa_m.loc['Stability', k_surf], 0.064, atol=0.001)):
-        raise ValueError("Check failed: np.isclose(rsa_m.loc['Stability', k_surf], 0.064, atol=0.001)")
-    if not (np.isclose(rsa_m.loc['Binding', k_surf], -0.081, atol=0.001)):
-        raise ValueError("Check failed: np.isclose(rsa_m.loc['Binding', k_surf], -0.081, atol=0.001)")
-    if not (np.isclose(rsa_m.loc['Expression', k_surf], -0.072, atol=0.001)):
-        raise ValueError("Check failed: np.isclose(rsa_m.loc['Expression', k_surf], -0.072, atol=0.001)")
-    if not (np.isclose(rsa_m.loc['Activity', k_surf], -0.044, atol=0.001)):
-        raise ValueError("Check failed: np.isclose(rsa_m.loc['Activity', k_surf], -0.044, atol=0.001)")
+    layers = ["Core_RSA_lt_0.2", "Mid_RSA_0.2_0.5", "Surface_RSA_ge_0.5"]
+    rsa = pg_rsa[(pg_rsa.scope == "Single") & pg_rsa.rsa_bin.isin(layers)]
+    strata = rsa.groupby(["selection_type", "rsa_bin"])
+    assert len(rsa) == 120 and (strata.model_key.nunique() == len(MODEL_ORDER)).all()
+    assert (strata.n_variants.nunique() == 1).all()
+    counts = strata.n_variants.first().unstack()[layers]
+    # Experimental preference profiles retain five observations from one small stratum.
+    assert counts.to_numpy().sum() == 696306
+    np.testing.assert_array_equal(counts.loc["Stability"], [18426, 26558, 23871])
+    np.testing.assert_array_equal(counts.loc["OrganismalFitness"], [173643, 110592, 91176])
+    rsa_m = strata.delta_macro.mean().unstack()[layers]
+    np.testing.assert_allclose(rsa_m.loc["Stability"], [.106, .119, .062], atol=.0005)
+    np.testing.assert_allclose(rsa_m.loc["OrganismalFitness"], [-.001, -.020, -.009], atol=.0005)
+    np.testing.assert_allclose(rsa_m.loc[["Binding", "Expression", "Activity"], layers[2]],
+                               [-.081, -.072, -.044], atol=.0005)
 
     pg30 = pd.read_csv(DATA_DIR / "phenotypes" / "proteingym_stability_30models.csv")
     if not (len(pg30) == 30 and (pg30['ci95_lo'] > 0).all()):
@@ -293,7 +331,7 @@ def main() -> None:
         raise ValueError('Check failed: len(b_means) == 13 and int((b_means > 0).sum()) == 5 and (int((b_means < 0).sum()) == 8)')
     print("ProteinGym 217 (Stability 0.590->0.674, Binding 0.379->0.325, D2 0.322->0.464, 30/30 Stability models): PASS.")
 
-    print("\n=== 5. Supervised Stability Training Alignment (Fig. 6, Fig. S2B) ===")
+    print("\n=== 5. Supervised Stability Training Alignment (Fig. 5, Fig. S2B, Table S8) ===")
     fp24 = pd.read_csv(DATA_DIR / "stability" / "fireprot_hf_24models.csv")
     if not (len(fp24) == 24):
         raise ValueError('Check failed: len(fp24) == 24')
@@ -316,6 +354,8 @@ def main() -> None:
         f"ProteinDPO r = {r_dpo:.3f} (R^2 = {r_dpo**2*100:.1f}%)."
     )
 
+    print("\n=== 6. Single-domain screening (Fig. 6B,C) ===")
+    check_1o6x()
     print("\nALL SELECTED SUMMARY CHECKS PASSED.")
 
 

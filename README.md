@@ -7,7 +7,7 @@ Official code, statistical reference parameters, and benchmark summary data for:
 > **Zero-Burial Background Calibration for Protein Stability Prediction Across Modeling Paradigms**  
 > Yijie Ren, Zhenya Chen\*, and Yi-Xin Huo\* (*bioRxiv*, 2026; doi: [10.64898/2026.12.01.770148](https://doi.org/10.64898/2026.12.01.770148))
 
-Figure and table numbers below follow the revised manuscript and its Supporting Information (SI). The DOI above links to the preprint.
+Figure and table numbers below follow the revised manuscript and its Supplementary Material (SI). The DOI above links to the preprint.
 
 Self-supervised protein models across sequence, evolutionary, Potts, inverse-folding, local graph, and multimodal paradigms share a similar 20-amino-acid compositional bias when predicting folding stability ($\Delta\Delta G$ or $\Delta T_{\mathrm{m}}$). Extrapolating residue log-frequencies in folded CATH v4.3 S40 domains (32,757 domains; 5,170,775 residues) along non-local $\mathrm{C}_\alpha$ soft contact density to the zero-burial limit yields a fixed, label-free statistical reference $P_0(a)$:
 
@@ -61,6 +61,24 @@ python -m bgref \
   --score-col raw_score \
   --convention fitness
 ```
+
+### Reproduce the 1O6X screening example (Figure 6B,C)
+
+Section 3.6 uses 1,356 measured single mutants of the activation domain of human procarboxypeptidase A2 (PDB [1O6X](https://www.rcsb.org/structure/1O6X), chain A, residues 8–79). The [input table](data/stability/megascale_1o6x_single_mutants.csv) includes experimental values and three sets of raw scores. Run the following command from the repository root.
+
+```bash
+python scripts/reproduce_1o6x_screening.py --output-dir results/1o6x
+```
+
+The script applies `bgref` to each model's scores and selects 50 candidates before and after zero-burial calibration (ZB). A hit is a selected variant with a measured $\Delta\Delta G_{\mathrm{destab}} < 0$.
+
+| Model | Raw hits | Calibrated hits |
+| --- | ---: | ---: |
+| ESM-IF1 | 29 | 37 |
+| ProteinMPNN | 31 | 45 |
+| Pythia | 31 | 41 |
+
+The output directory contains amino acid frequencies (`composition_pct.csv`), cumulative counts (`cumulative_counts.csv`), hit totals (`hits.csv`) and the six ranked lists (`top50_by_model.csv`). Omit `--output-dir` to print the hit counts only. See the [data notes](data/README.md#1o6x-screening-data) for numbering, score conventions and attribution.
 
 ---
 
@@ -116,8 +134,9 @@ python scripts/verify_paper_results.py
 python scripts/summarize_scale_matched.py --output tableS8_rebuilt.csv
 ```
 
-- **Figure 3A and Table S4.** FireProt (HF) uses SPURS for single substitutions. ThermoMutDB 2.0 (HF) uses SPURS for single substitutions and SPURS-multi for multiple substitutions. Compute Spearman correlations separately by mutation depth (single or multiple) and endpoint, then weight the four correlations by record count.
-- **Figure 3B.** MegaScale Hit@10% uses a pooled ranking of variants within each model. The curve averages the eight model-specific hit rates.
+- **Figure 2D.** FireProt (HF) uses SPURS for single substitutions. ThermoMutDB 2.0 (HF) uses SPURS for single substitutions and SPURS-multi for multiple substitutions.
+- **Figure 4B.** ProteinGym single mutants are mapped to their structure ranges before grouping by solvent accessibility. The [data notes](data/README.md#proteingym-exposure-strata) describe the mapping and aggregation.
+- **Figure 6A and Table S4.** For MegaScale 238, we compute each metric within each domain, average within each of the 154 sequence clusters, then average equally across clusters. FireProt (HF) pools all variants. ThermoMutDB 2.0 (HF) weights the four endpoint and mutation-depth groups by record count. Screening curves show means and standard errors across eight models.
 - **Figure S2B and Table S8.** Figure S2B applies unit weight to native scores as a diagnostic. Table S8 uses destabilization-oriented scores $s$ and $B=\ln[P_0(\mathrm{mt})/P_0(\mathrm{wt})]$. Each method receives $s+\lambda\,\sigma(s)B/\sigma(B)$ across 2,578 FireProt (HF) variants. The sweep uses 41 strengths from 0 to 1 in steps of 0.025. The final statistic averages each method’s own maximum gain within its group.
 - **Extended FireProt models.** SaProt (650M) uses Foldseek 3Di tokens without pLDDT masking on experimental structures. ESM3-open uses `biohub/esm3-sm-open-v1` (1.4B).
 
@@ -148,13 +167,14 @@ zero-burial-bgref/
 ├── data/
 │   ├── reference/             # CATH v4.3 histograms, reference distributions (Table S3), OAT sensitivity (Table S6)
 │   ├── bias/                  # MegaScale 238 20-AA residuals, RMS bootstrap, and alpha sweep (Fig. 1, Fig. S3)
-│   ├── stability/             # MegaScale 238, FireProt (HF), ThermoMutDB 2.0 (HF) results (Figs. 2-4, S1, S2B; Tables S4-S5, S8)
-│   ├── phenotypes/            # ProteinGym 217 phenotype, depth, RSA, and binding analyses (Figs. 5, S2A, S4; Table S7)
-│   ├── supervised/            # Supervised vs. pretrained 20-AA score shifts on 411 HF chains (Fig. 6)
+│   ├── stability/             # MegaScale 238, FireProt (HF), ThermoMutDB 2.0 (HF) results (Figs. 2, 3, 6, S1, S2B and Tables S4, S5, S8)
+│   ├── phenotypes/            # ProteinGym 217 phenotype, depth, RSA, and binding analyses (Figs. 4, S2A, S4 and Table S7)
+│   ├── supervised/            # Supervised vs. pretrained 20-AA score shifts on 411 HF chains (Fig. 5)
 │   └── README.md              # File-by-file mapping to manuscript figures and tables
 ├── scripts/
 │   ├── fit_zero_burial_cath.py
 │   ├── fit_cath_rsa_surface.py
+│   ├── reproduce_1o6x_screening.py
 │   ├── summarize_scale_matched.py
 │   └── verify_paper_results.py
 ├── splits/
@@ -164,7 +184,7 @@ zero-burial-bgref/
     └── test_bgref.py
 ```
 
-Raw per-variant predictions from upstream models and manuscript figure-layout scripts are excluded to keep the repository lightweight.
+Per-variant scores are included for the 1O6X example. Other benchmarks are distributed as summaries. Figure layout scripts are excluded.
 
 ---
 
@@ -173,7 +193,7 @@ Raw per-variant predictions from upstream models and manuscript figure-layout sc
 Raw protein structures and experimental benchmarks are publicly available from their original authors:
 
 - **CATH v4.3 (S40)**: https://www.cathdb.info/
-- **MegaScale**: Tsuboyama et al., *Nature* 2023 (Zenodo `7992926`; MegaScale 238 curated by Tsishyn et al., Zenodo `18955525`)
+- **MegaScale** [Tsuboyama et al., 2023](https://doi.org/10.5281/zenodo.7992926) and the [MegaScale 238 subset curated by Tsishyn et al.](https://doi.org/10.5281/zenodo.18955525)
 - **FireProt (HF)**: Stourac et al., *Nucleic Acids Research* 2021; homology-free split from Dieckhaus et al., *PNAS* 2024
 - **ThermoMutDB 2.0**: Rodrigues et al., *Nucleic Acids Research* 2026 (411 homology-filtered chains listed in `splits/tmdb2_hf411_chains.csv`)
 - **ProteinGym 217**: Notin et al., *NeurIPS* 2023 (https://proteingym.org/)
@@ -198,4 +218,4 @@ Raw protein structures and experimental benchmarks are publicly available from t
 
 ## License
 
-MIT License (see [LICENSE](LICENSE)).
+The code is released under the [MIT License](LICENSE). See [data attribution](data/README.md#1o6x-screening-data) for the experimental measurements in the 1O6X example.
