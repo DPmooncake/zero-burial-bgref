@@ -197,8 +197,8 @@ Raw protein structures and experimental benchmarks are publicly available from t
 
 - **CATH v4.3 (S40)**: https://www.cathdb.info/
 - **MegaScale** [Tsuboyama et al., 2023](https://doi.org/10.5281/zenodo.7992926) and the [MegaScale 238 subset curated by Tsishyn et al.](https://doi.org/10.5281/zenodo.18955525)
-- **FireProt (HF)**: Stourac et al., *Nucleic Acids Research* 2021; homology-free split from Dieckhaus et al., *PNAS* 2024
-- **ThermoMutDB 2.0**: Rodrigues et al., *Nucleic Acids Research* 2026 (411 homology-filtered chains listed in `splits/tmdb2_hf411_chains.csv`)
+- **FireProt (HF)**: Stourac et al., *Nucleic Acids Research* 2021. [Download the homology-free split (CSV)](https://raw.githubusercontent.com/Kuhlman-Lab/ThermoMPNN/370f76ec62bd929f7425e311d8df04a0d094990f/data_all/testing/fireprot_HF.csv) from Dieckhaus et al., *PNAS* 2024.
+- **ThermoMutDB 2.0**: Rodrigues et al., *Nucleic Acids Research* 2026. [Download the current database (CSV)](https://thermomutdb.pathotrack.health/downloads/thermomutdb.csv). Our homology-filtered benchmark includes [411 chains](splits/tmdb2_hf411_chains.csv) and [8,169 records](splits/tmdb2_hf411_variants.csv).
 - **ProteinGym 217**: Notin et al., *NeurIPS* 2023 (https://proteingym.org/)
 - **MobiDB disorder reference**: Piovesan et al., *Nucleic Acids Research* 2021; Frellsen et al., *NeurIPS* 2025
 
